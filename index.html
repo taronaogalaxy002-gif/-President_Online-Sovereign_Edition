@@ -3506,7 +3506,7 @@ html[data-sand] #lq, html[data-sand] .fabs { visibility: hidden; }
 .slm .led-d svg { height: 25px; filter: none; }
 .slm .led .off { fill: rgba(255, 60, 50, .13); } .slm .led .on { fill: #ff3a2c; }
 /* the control panel: a thin black panel in a silver frame under a sloping silver strip */
-.slm[data-ser] .slm-panel { position: relative; display: grid; grid-template-columns: 50px 44px minmax(0, 1fr) 46px; gap: 5px; align-items: center; margin: 14px -5px 0; padding: 7px 6px 8px; background: var(--blk); border: 3px solid; border-color: #f4f5f8 #7c808b #4f525c #c9ccd3; border-radius: 3px; box-shadow: 0 0 0 1px #000; isolation: auto; }
+.slm[data-ser] .slm-panel { position: relative; display: grid; grid-template-columns: 50px 44px minmax(0, 1fr); gap: 5px; align-items: center; margin: 14px -5px 0; padding: 7px 6px 8px; background: var(--blk); border: 3px solid; border-color: #f4f5f8 #7c808b #4f525c #c9ccd3; border-radius: 3px; box-shadow: 0 0 0 1px #000; isolation: auto; }
 .slm[data-ser] .slm-panel::before { content: ""; position: absolute; left: -3px; right: -3px; top: -15px; height: 12px; transform: none; inset: auto; border-radius: 0; background: linear-gradient(#fafbfc 0 30%, #b7bac2 30% 65%, #6e727c 65%); box-shadow: none; z-index: 0; }
 .slm[data-ser] .slm-row { grid-area: auto; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
 .slm[data-ser] .slm-max { position: relative; width: 46px; height: 46px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; color: #fff; background: conic-gradient(#fff, #8a8e99 25%, #f1f2f5 50%, #6c707b 75%, #fff); box-shadow: 0 0 0 1px #000, 0 2px 0 1px #000; }
@@ -3539,7 +3539,7 @@ html[data-sand] #lq, html[data-sand] .fabs { visibility: hidden; }
 .slm[data-ser] .slb:disabled::before { background: #5c2530; } .slm[data-ser] .slb:disabled::after { background: radial-gradient(circle at 36% 30%, #b9bcc5 0, #7d818c 40%, #4a4d57 100%); }
 .slm[data-ser] .slb:disabled { filter: none; opacity: 1; }
 /* the sand button (the round one at the right of the panel): a silver ring around a black face */
-.slm[data-ser] .slm-rgt { display: flex; justify-content: center; }
+.slm[data-ser] .slm-rgt { position: absolute; right: 10px; top: calc(100% + 12px); z-index: 6; display: block; } .slm[data-ser] .slm-sdb small { left: auto; right: 46px; bottom: 15px; color: #fff; text-shadow: 0 1px 2px #000; }   /* (v3.1f: the sand button is below the panel, over the picture panel - it was right beside the stop buttons and got tapped by mistake) */
 .slm[data-ser] .slm-sdb { position: relative; width: 40px; height: 40px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: conic-gradient(#fff, #8a8e99 25%, #f1f2f5 50%, #6c707b 75%, #fff); box-shadow: 0 0 0 1px #000, 0 2px 0 1px #000; }
 .slm[data-ser] .slm-sdb i { position: absolute; inset: 5px; border-radius: 50%; background: #17171c; box-shadow: inset 0 0 0 1px #000, inset 0 2px 0 rgba(255, 255, 255, .16); }
 .slm[data-ser] .slm-sdb small { position: absolute; left: -4px; right: -4px; bottom: -11px; text-align: center; font: 800 8px/1 system-ui, sans-serif; color: #e9eaf0; letter-spacing: .04em; }
@@ -3574,7 +3574,7 @@ html[data-sand] #lq, html[data-sand] .fabs { visibility: hidden; }
 .slm[data-fit="2"] .slm-bot .bt-gr { display: none; } .slm[data-fit="2"] .slm-tray { height: 24px; margin-top: 0; }
 .slm[data-fit="2"] .slm-panel { margin-top: 13px; padding: 6px 6px 7px; }
 .slm[data-fit="2"] .slm-hd .btn span { display: none; }
-@media (max-width: 350px) { .slm { --gl: 24px; --gr: 33px; } .slm-sl.sl-r i { font-size: 9px; } .slm-sl.sl-l i { font-size: 20px; } .slm[data-ser] .slm-panel { grid-template-columns: 46px 40px minmax(0, 1fr) 42px; } .slm[data-ser] .slb, .slm[data-ser] .slm-max { width: 42px; height: 42px; } }
+@media (max-width: 350px) { .slm { --gl: 24px; --gr: 33px; } .slm-sl.sl-r i { font-size: 9px; } .slm-sl.sl-l i { font-size: 20px; } .slm[data-ser] .slm-panel { grid-template-columns: 46px 40px minmax(0, 1fr); } .slm[data-ser] .slb, .slm[data-ser] .slm-max { width: 42px; height: 42px; } }
 .slm .slm-stage::before, .slm .slm-stage::after { display: none !important; }
 .slm[data-ser] .slm-ctl { align-items: center; align-content: center; padding: 14px 8px 8px; }
 .slm-sl.sl-l i, .slm-sl.sl-r i { opacity: .55; } .slm-sl i[data-on="1"] { opacity: 1; }
@@ -3670,6 +3670,8 @@ html[data-sand] #lq, html[data-sand] .fabs { visibility: hidden; }
 .slm[data-cab=at] .slm-max i { position: absolute; left: 22%; top: 12%; width: 34%; height: 20%; border-radius: 50%; background: rgba(255, 255, 255, .5); transform: rotate(-24deg); }
 .slm[data-cab=at] .slm-max b { position: relative; width: 3.4em; font: 900 2.5cqw/1.1 system-ui, sans-serif; letter-spacing: .02em; text-align: center; text-shadow: 0 .2cqw 0 rgba(0, 0, 0, .55); }
 .slm[data-cab=at] .slm-max:active:not(:disabled) { transform: translateY(.6cqw); box-shadow: 0 0 0 .35cqw #000, 0 .3cqw 0 .2cqw #6a0a0a; } .slm[data-cab=at] .slm-max:disabled { filter: brightness(.6); }
+.slm-max.hint { animation: slmaxhint .45s ease-in-out 3; } @keyframes slmaxhint { 50% { filter: brightness(1.9); outline: 3px solid #ffd23a; outline-offset: 2px; } }
+.slm-max.full { outline: 3px solid #ffd23a; outline-offset: 2px; }
 .slm[data-cab=at] .slm-auto { width: 10cqw; height: 5.4cqw; min-width: 0; min-height: 0; padding: 0; border: .45cqw solid #1a0a02; border-radius: .8cqw; background: #2a1408; color: #ff6a4a; box-shadow: inset 0 .4cqw 0 rgba(255, 255, 255, .15), 0 .5cqw 0 #6a3600; font: 900 2.6cqw/1 system-ui, sans-serif; letter-spacing: .06em; display: grid; place-items: center; }
 .slm[data-cab=at] .slm-auto svg { display: none; } .slm[data-cab=at] .slm-auto span::after { content: none !important; }
 .slm[data-cab=at] .slm-auto[aria-pressed="true"] { background: #ff3a2a; color: #fff; }
@@ -3697,7 +3699,7 @@ html[data-sand] #lq, html[data-sand] .fabs { visibility: hidden; }
 .slm[data-cab=at] .slb small { position: absolute; left: -2cqw; right: -2cqw; top: 13.6cqw; text-align: center; font: 800 2.4cqw/1 system-ui, sans-serif; color: #5a5e68; letter-spacing: .06em; }
 .slm[data-cab=at] .slb:active:not(:disabled) { transform: translateY(.6cqw); box-shadow: 0 0 0 .35cqw #000, 0 .2cqw 0 .2cqw #7a7e88; }
 .slm[data-cab=at] .slb:disabled::before { background: radial-gradient(circle at 50% 30%, #a06a6a 0, #6a2a2a 55%, #381010 100%); } .slm[data-cab=at] .slb:disabled { filter: none; opacity: 1; }
-.slm[data-cab=at] .slm-rgt { position: absolute; right: 1.8cqw; top: 1.8cqw; display: block; }
+.slm[data-cab=at] .slm-rgt { position: absolute; right: -12.4cqw; top: 2.6cqw; display: block; z-index: 5; } .slm[data-cab=at] .slm-sdb small { top: -3.4cqw; }   /* (v3.1f: the sand button sits over the right louvre, far from the stop buttons - it was right beside them and got tapped by mistake) */
 .slm[data-cab=at] .slm-sdb { position: relative; width: 10.6cqw; height: 10.6cqw; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: conic-gradient(#fff, #8a8e99 25%, #f1f2f5 50%, #6c707b 75%, #fff); box-shadow: 0 0 0 .35cqw #000, 0 .6cqw 0 .2cqw #7a7e88; }
 .slm[data-cab=at] .slm-sdb i { position: absolute; inset: 1.2cqw; border-radius: 50%; background: #17171c; box-shadow: inset 0 0 0 .3cqw #000, inset 0 .5cqw 0 rgba(255, 255, 255, .16); }
 .slm[data-cab=at] .slm-sdb small { position: absolute; left: -2cqw; right: -2cqw; top: 11.8cqw; text-align: center; font: 800 2.4cqw/1 system-ui, sans-serif; color: #5a5e68; letter-spacing: .04em; }
@@ -3765,7 +3767,7 @@ html[data-sand] #lq, html[data-sand] .fabs { visibility: hidden; }
 
 /* v3.1 the reel window of the AT machine is wide and flat (it grew sideways, not upward): nearly the whole width of the screen, sitting at the foot of the picture */
 .slm[data-cab=at] .slm-lcd { min-height: 76cqw; } .slm[data-cab=at][data-fit="1"] .slm-lcd { min-height: 70cqw; } .slm[data-cab=at][data-fit="2"] .slm-lcd { min-height: 64cqw; }
-.slm[data-cab=at] .slm-lcd .slm-reels { width: 95%; margin: auto 0 1.6cqw; padding: .8cqw .9cqw; gap: 1cqw; }
+.slm[data-cab=at] .slm-lcd .slm-reels { width: 97%; margin: auto 0 1.6cqw; padding: .8cqw .9cqw; gap: 1cqw; }
 
 /* ===================================================================================================================================================================================
    v3.1 the pachinko cabinet after a real water-themed machine (photo): a shell of brushed silver, ice-blue crystal pillars and wings, a white body with a dark tray, the round emblem in the logo
@@ -20485,6 +20487,8 @@ function iconRowHtml(from) {
      yours), chat, the room (somebody joined / was removed) and the buttons. Settings has an on/off switch and a volume; the header has a mute button. */
 PREF.sfx = LS.get('sfx', '1') !== '0';
 PREF.sfxv = (() => { const n = parseInt(LS.get('sfxv', '70'), 10); return isNaN(n) ? 70 : Math.max(0, Math.min(100, n)); })();
+/* (v3.1f) one-time repair of the saved sound settings: an older bug could write hall.bgm=0 (BGM off for good) and a near-zero volume onto the device, so the BGM stayed silent even after the bug was fixed. Once only, put them back to the defaults; a later choice of the player is kept (hallBgmSwitch marks it). */
+if (!LS.get('hall.bgmfix1', '')) { LS.set('hall.bgmfix1', '1'); if (LS.get('hall.bgm', '1') === '0') LS.set('hall.bgm', '1'); if (PREF.sfxv <= 5) { PREF.sfxv = 70; LS.set('sfxv', '70'); } }
 const SFX = { ctx: null, S: null, last: {}, win0: 0, n: 0, log: [] };
 const sfxGain = () => Math.pow(PREF.sfxv / 100, 1.6) * .9;
 const sr_ = (a, b) => a + Math.random() * (b - a);
@@ -20621,7 +20625,7 @@ function sfxEnv() {
   return SFX.S;
 }
 /* a tap on the page is what lets the browser start the sound */
-['pointerdown', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, () => { const S = PREF.sfx ? sfxEnv() : null; if (S && S.ctx.state === 'suspended') { try { S.ctx.resume(); } catch (e) {} } }, true));
+['pointerdown', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, () => { const S = PREF.sfx ? sfxEnv() : null; if (S && S.ctx.state === 'suspended') { try { S.ctx.resume(); } catch (e) {} } if (typeof HA !== 'undefined' && HA.name && HA.on && PREF.sfx && PREF.sfxv > 0 && !HA.timer && !HA.bgm) { const n = HA.name; HA.name = ''; hallBgm(n); } }, true));
 function sfx(name) {
   if (!SFX_DEF[name]) return;
   if (!PREF.sfx || PREF.sfxv <= 0 || document.hidden) return;
@@ -23341,7 +23345,7 @@ function pcdOk(f) {
 /* the time table of a spin, as parts (0..1) of its length: the shutter, the pseudo-spins (each one a little after the other), when the three digits stop, when the reach action starts, the push button.
    A spin with pseudo-spins stops its digits later (the pseudo-spins come first); the middle digit of a reach rolls to the end. */
 function pcdTimeline(sp, fx, mode) {
-  const ch = fx.ch, span = mode ? .1 : .12, c0 = mode ? .06 : .08, tl = { sh: mode ? 2 : .1, ch: [], stp: sp.reach ? [.26, 1.02, .46] : [.26, .64, .46], act: -1, push: -1, sup: -1, pm: -1, lose: -1, rev: -1, res: -1 };
+  const ch = fx.ch, span = mode ? .1 : .12, c0 = mode ? .06 : .08, tl = { sh: mode ? 2 : .1, ch: [], stp: sp.reach ? [.26, .97, .46] : [.26, .64, .46], act: -1, push: -1, sup: -1, pm: -1, lose: -1, rev: -1, res: -1 };
   for (let i = 0; i < ch; i++) tl.ch.push(c0 + i * span);
   const end = ch ? c0 + ch * span : 0, sh = Math.min(.3, end * .6);                                       /* (the digits stop a little after the last pseudo-spin) */
   if (ch) { tl.stp[0] = Math.min(.9, tl.stp[0] + sh); tl.stp[2] = Math.min(.94, Math.max(tl.stp[2] + sh, tl.stp[0] + .14)); if (!sp.reach) tl.stp[1] = Math.min(.97, Math.max(tl.stp[1] + sh, tl.stp[2] + .14)); }
@@ -23380,18 +23384,18 @@ const PACHI_SERIES = {
       rail: [150, 152, 141, 20, 215],                                                               /* the dome: its middle, the radius of the path of a ball (the lane between the outer wall and the inner rail), where the guide rail ends on the right (degrees above the horizontal), and where a shot enters it (degrees: 215 = the lower left) */
       wall: 4.5,                                                                                     /* the outer wall is this much outside the path of the ball */
       lane: 265, outY: 294,                                                                          /* the right lane: x of its inner wall; the y where a ball that has not been caught is out */
-      warp: [36.3, 131.4, 4.6], warpGap: 16.5, warpP: .45, warpOut: [14, 50, .8, 62],                                                            /* the warp (the mouth in the left side of the screen): x, y, radius; the part of the balls that pass it and are let in (a ball must fall into it) */
-      pin: 1.1, laneNail: [15, .72, .30], bar: 0, drift: [232, .16, .15, 55],                                                                   /* the rows of the lower part lean toward START: from this height down, a ball that touches nails for this long (s) is pulled that way (x gravity) */
+      warp: [36.3, 131.4, 4.6], warpGap: 16.5, warpP: .40, warpOut: [14, 50, .8, 62],                                                            /* the warp (the mouth in the left side of the screen): x, y, radius; the part of the balls that pass it and are let in (a ball must fall into it) */
+      pin: 1.1, laneNail: [15, .72, .30], bar: 0, drift: [232, .08, .15, 55],                                                                   /* the rows of the lower part lean toward START: from this height down, a ball that touches nails for this long (s) is pulled that way (x gravity) */
       drop: [[34.6, 114.8], [40.9, 106.4], [38.6, 108.6], [43.5, 103]],                              /* nails of the blueprint that are left out (x, y of the nail in the blueprint): the four that stood over the gate of the warp and swept the balls away from it */
       wind: [[48.6, 211.3, 10, 3, 2.0, 0]],                                                        /* the windmill beside the lower edge of the screen: x, y, the length of a blade, blades, turns (rad/s), where it starts */
       sideGap: 9.2,                                                                               /* the distance of the two nails over the mouth of each pocket of the sides (the blueprint has 7.6, which no ball can pass) */
-      heso: { gap: 11.2, y: 256.3, h: 12 },                                                        /* START: the distance of the two nails that make its mouth (the life nails), their y, the depth of the pocket */
+      heso: { gap: 9, y: 256.3, h: 12 },                                                        /* START: the width of its mouth, its y, the depth of the pocket (v3.1f: the two life nails beside the mouth are gone - balls stopped and bounced on them; the mouth, the drift and the warp were retuned by simulation so the entry rate stays at the real-machine level) */
       stage: [20, 226, 5],                                                                           /* the stage under the screen: half width, y, drop of its hump (the balls that are warped here roll off to one side or the other) */
       att: [148, 14, 16], den: [238, 14]                                                            /* the bays in the inner wall of the lane: the y of the attacker (and its height, its depth), of the electric tulip (and its height) */
     },
     st: 60, rounds: 10, roundBalls: 10, roundTime: 24, hold: 4,                                     /* the spins of a rush, the rounds of a jackpot, the balls that end a round, its time limit (s), the spins that can wait */
     sup: { on: 1.5, off: .5, jt: { 2: 30, 4: 70, 6: 70 } },                                         /* the electric support (denchu): it opens for 'on' seconds and shuts for 'off' seconds, over and over, during the rush and the short time; the short time (jitan) after a jackpot without the rush: spins, by the digit of the jackpot (even digits 2 / 4 / 6) */
-    dur: { n: [10, 15, 27], r: [2.6, 8.5, 15] }                                                   /* the length of a spin (s): no reach / reach / super reach; normal / rush (v3.1: the reach and super reach are about 1.45 times as slow as before - the pages of the manga take their time) */
+    dur: { n: [10, 22, 38], r: [3, 12, 20] }                                                   /* the length of a spin (s): no reach / reach / super reach; normal / rush (v3.1: the reach and super reach are about 1.45 times as slow as before - the pages of the manga take their time) */
   }
 };
 /* ---- the board ---- */
@@ -23438,7 +23442,7 @@ function pachiBoard(id) {
   c5.forEach(c => { pins.push({ x: c[0] - G.sideGap / 2, y: c[1] - 1.2, r: PR }, { x: c[0] + G.sideGap / 2, y: c[1] - 1.2, r: PR }); seg(c[0] - 5.9, c[1] - .4, c[0] - 5.9, c[1] + 10, .3); seg(c[0] + 5.9, c[1] - .4, c[0] + 5.9, c[1] + 10, .3); });   /* (the pocket has sides, so a ball gets in over the two nails only) */
   pins.push({ x: G.warp[0] - G.warpGap / 2, y: G.warp[1] - 7.1, r: PR }, { x: G.warp[0] + G.warpGap / 2, y: G.warp[1] - 7.1, r: PR });
   seg(G.warp[0] - 6.5, G.warp[1] - 4.7, G.warp[0] - 6.5, G.warp[1] + 3.6, .3); seg(G.warp[0] + 6.5, G.warp[1] - 4.7, G.warp[0] + 6.5, G.warp[1] + 3.6, .3);        /* (the gate of the warp in the left wing: a box with an open top, a ball gets in from above only) */
-  const hw = G.heso.gap / 2; pins.push({ x: xc - hw, y: G.heso.y, r: PR + .15, g: 1 }, { x: xc + hw, y: G.heso.y, r: PR + .15, g: 1 });
+  const hw = G.heso.gap / 2;   /* (v3.1f: no life nails beside the mouth) */
   seg(xc - hw - 1.6, G.heso.y + .6, xc - hw - 1.6, G.heso.y + G.heso.h, .3); seg(xc + hw + 1.6, G.heso.y + .6, xc + hw + 1.6, G.heso.y + G.heso.h, .3);       /* (the sides of the pocket: a ball gets in through the mouth only, not from the side under the nails) */
   const wind = G.wind.map(q => ({ x: q[0], y: q[1], len: q[2], n: q[3], w: q[4], a0: q[5] }));
   const sides = c5.map(c => cupOf(c[0], c[1]));
@@ -23613,7 +23617,7 @@ function pachiStep(Wd, dt, ev) {
 function pachiNew() {
   /* mode 0 normal / 1 rush; st: spins left of the rush; jt: spins left of the short time (jitan: the electric support and quick spins, the chance of a jackpot as in the normal game); hold: the spins waiting (each already drawn); spin: the spin that runs; jp: the jackpot that runs;
      g: spins since the last jackpot; tot/hits: spins and jackpots over the sitting; chain/run: jackpots and balls of this run; best: the best run; shots/paid/net: balls shot, balls paid, Zaka-free balance of balls */
-  return { mode: 0, st: 0, jt: 0, hold: [], spin: null, jp: null, g: 0, tot: 0, hits: 0, chain: 0, run: 0, best: 0, shots: 0, paid: 0, net: 0, hist: [] };
+  return { mode: 0, st: 0, jt: 0, wait: 0, hold: [], spin: null, jp: null, g: 0, tot: 0, hits: 0, chain: 0, run: 0, best: 0, shots: 0, paid: 0, net: 0, hist: [] };
 }
 const pachiSet = s => Math.max(1, Math.min(7, s | 0)) - 1;
 /* the quick spins (the rush and the short time) and the electric support (the denchu works while no jackpot runs) */
@@ -23630,12 +23634,13 @@ function pachiEntry(ser, S, set, rnd, src) {
     else { let c, e; do c = 1 + Math.floor(rnd() * PACHI_DIG); while (c === a && rnd() < .85); do e = 1 + Math.floor(rnd() * PACHI_DIG); while (e === a && c === a); d = [a, c, e]; if (d[0] === d[1] && d[1] === d[2]) d[2] = (d[2] % PACHI_DIG) + 1; }
   }
   const sc = src === 'den' || src === 'd' ? 'd' : 's', sp = { hit: hit ? 1 : 0, kind, reach, d, t: 0, dur: 0, src: sc };                     /* (v3.1: the spins that wait are counted per entry: 4 from START, 4 from the electric tulip; they run in the order they came in) */
-  if (!S.spin && !S.jp) { S.spin = sp; sp.dur = pachiDur(ser, S, reach); return { pay: PACHI_PAY.start, started: sp }; }
+  if (!S.spin && !S.jp && !(S.wait > 0)) { S.spin = sp; sp.dur = pachiDur(ser, S, reach); return { pay: PACHI_PAY.start, started: sp }; }
   if (S.hold.filter(h => (h.src || 's') === sc).length < ser.hold) { S.hold.push(sp); return { pay: PACHI_PAY.start, held: S.hold.length }; }
   return { pay: PACHI_PAY.start, full: 1 };
 }
 /* time passes (dt seconds of game time): the spin ends, the jackpot goes on. Returns the events. */
 function pachiTick(ser, S, dt, ev, Wd) {
+  if (S.wait > 0 && !S.spin && !S.jp) { S.wait -= dt; if (S.wait <= 0) { S.wait = 0; if (S.hold.length) { const n = S.hold.shift(); n.dur = pachiDur(ser, S, n.reach); S.spin = n; ev.push({ k: 'spin' }); } } }   /* (v3.1f: after a miss the digits stay stopped for a beat before the next spin starts) */
   if (S.spin) {
     const sp = S.spin; sp.t += dt;
     if (sp.t >= sp.dur) {
@@ -23643,7 +23648,7 @@ function pachiTick(ser, S, dt, ev, Wd) {
       if (sp.hit) { S.jt = 0; S.hits++; S.jp = { kind: sp.kind, r: 0, cnt: 0, t: 0, state: 'open', n: 0, pay: 0, d: sp.d }; ev.push({ k: 'hit', kind: sp.kind, d: sp.d }); S.chain++; if (S.chain === 1) S.run = 0; S.hist.unshift({ g: S.g, kind: sp.kind }); if (S.hist.length > 12) S.hist.pop(); S.g = 0; }
       else { ev.push({ k: 'miss', d: sp.d, reach: sp.reach }); if (S.mode) { S.st--; if (S.st <= 0) { S.mode = 0; S.best = Math.max(S.best, S.run); S.run = 0; S.chain = 0; ev.push({ k: 'rushEnd' }); } } else if (S.chain) { S.best = Math.max(S.best, S.run); S.run = 0; S.chain = 0; } }
       if (!sp.hit && !S.mode && S.jt > 0) { S.jt--; if (S.jt <= 0) ev.push({ k: 'jtEnd' }); }                   /* (the short time counts its spins down) */
-      if (!S.jp && S.hold.length) { const n = S.hold.shift(); n.dur = pachiDur(ser, S, n.reach); S.spin = n; ev.push({ k: 'spin' }); }
+      if (!sp.hit) S.wait = sp.reach ? (pachiQuick(S) ? .9 : 1.8) : (pachiQuick(S) ? .45 : 1.1);
     }
   }
   const j = S.jp;
@@ -24040,7 +24045,7 @@ function hmEnv() {
   const c = S0.ctx, mk = () => c.createGain(), bus = mk(), lim = c.createDynamicsCompressor(), dry = mk(), bgmIn = mk(), duck = mk(), ball = mk(), ballHp = c.createBiquadFilter(), ballDuck = mk();
   ball.gain.value = .85; ballHp.type = 'highpass'; ballHp.frequency.value = 320; ball.connect(ballHp); ballHp.connect(ballDuck); ballDuck.connect(bus);      /* (the balls and the medals: a bus of their own, thinned at the bottom and stepped back while a big sound plays) */
   lim.threshold.value = -8; lim.knee.value = 10; lim.ratio.value = 12; lim.attack.value = .002; lim.release.value = .14;
-  dry.connect(bus); bgmIn.gain.value = .85; bgmIn.connect(duck); duck.connect(bus); bus.gain.value = .9; bus.connect(lim); lim.connect(S0.out);
+  dry.connect(bus); bgmIn.gain.value = .95; bgmIn.connect(duck); duck.connect(bus); bus.gain.value = .9; bus.connect(lim); lim.connect(S0.out);
   let conv = null;
   try { conv = c.createConvolver(); conv.buffer = hmImpulse(c); const rv = mk(); rv.gain.value = .5; conv.connect(rv); rv.connect(bus); const bs = mk(); bs.gain.value = .16; bgmIn.connect(bs); bs.connect(conv); } catch (e) { conv = null; }
   HM.ctx = c; HM.E = { ctx: c, noise: S0.noise, bus, dry, bgmIn, duck, ball, ballDuck, conv };
@@ -24139,7 +24144,7 @@ function hallAudioPanic() {
   if (HM.E) { try { const g = HM.E.duck.gain, t = HM.E.ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(1, t); } catch (e) {} }
 }
 /* ---- the music: 447_hall_music.js (the loops, the band, hallBgm) ---- */
-function hallBgmSwitch(on) { HA.on = !!on; LS.set('hall.bgm', on ? '1' : '0'); if (!on) { const n = HA.name; haStop(); HA.name = n; } else { const n = HA.name; HA.name = ''; hallBgm(n); } }
+function hallBgmSwitch(on) { HA.on = !!on; LS.set('hall.bgmfix1', '1'); LS.set('hall.bgm', on ? '1' : '0'); if (!on) { const n = HA.name; haStop(); HA.name = n; } else { const n = HA.name; HA.name = ''; hallBgm(n); } }
 /* ================= The mixer settings (priority, least gap, voices, length) of the sounds of the Zaka, the Zaka table, the machine seat and the pachinko parts that came later (the electric tulip, the short time) =================
    The sounds themselves are in 447_hall_sfx.js (made of the voices of 447_hall_synth.js); this file only says how the mixer treats them.
    zk_up      Zaka that came to you (a game settled with a profit): warm rising coins; k = 1..3 is how big (more notes, a little brighter)
@@ -24234,43 +24239,43 @@ function hallHome(el) { try { const dy = el.getBoundingClientRect().top - hallBa
    bgm_big (the bonus), bgm_rush (the run of the bonus), bgm_pachi / bgm_pachi_rush (the pachinko). */
 const HM_MINP = [0, 3, 5, 7, 10], HM_MAJP = [0, 2, 4, 7, 9];
 const HA_BGM = {
-  bgm_normal: { bpm: 98, root: 110, sc: HM_MINP, lo: 24, v: .055, sw: .1, inst: { bass: 'fm', lead: 'ep', arp: 'bell' },
+  bgm_normal: { bpm: 98, root: 110, sc: HM_MINP, lo: 24, v: .08, sw: .1, inst: { bass: 'fm', lead: 'ep', arp: 'bell' },
     prog: [[0, 'm'], [8, 'M'], [3, 'M'], [10, 'M'], [0, 'm'], [8, 'M'], [10, 'M'], [7, 'm']],
     bass: 'x...x.o.x...x.5.', arp: '0.1.2.1.0.1.2.4.', stab: '', pad: 1,
     mel: ['3...2.1.2...1.0.1...2.3.4...3.2.', '3...4.3.1...3.4.4...2.1.2...4.2.', '5...4.3.4...5.6.5...4.3.1...2.3.', '6...5.4.3...4.2.4...3.2.0...1.0.'],
     dr: { k: 'x.....x...x.....', s: '....x.......x...', c: '', h: 'x.x.x.x.x.x.x.x.', o: '' }, fill: { s: '....x.......x.xx', t: '' },
     lay: { lead: '01111111', arp: '00110011', pad: '11111111', bass: '11111111' } },
-  bgm_reg: { bpm: 126, root: 98, sc: HM_MINP, lo: 24, v: .068, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'sq' },
+  bgm_reg: { bpm: 126, root: 98, sc: HM_MINP, lo: 24, v: .095, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'sq' },
     prog: [[0, 'm'], [8, 'M'], [3, 'M'], [10, 'M'], [0, 'm'], [8, 'M'], [10, 'M'], [10, 'M']],
     bass: 'x.xox.xox.xox.x5', arp: '0120120201201210', stab: '....x.......x...', pad: 1,
     mel: ['4...3.1.3...1.0.4...3.1.0.3.4...', '5.5.4.3.4...3.1.5.5.4.3.1.3.1...', '6...5.4.5...4.3.6...5.4.3.4..5.6', '7.7.6.5.6.5.4.3.4.3.1.0.1.3.4.5.'],
     dr: { k: 'x...x...x...x...', s: '....x.......x...', c: '', h: '..x...x...x...x.', o: '......x.......x.' }, fill: { s: '....x...x.x.xxxx', t: '' },
     lay: { lead: '01111111', arp: '11111111', pad: '11111111', bass: '11111111' } },
-  bgm_big: { bpm: 148, root: 131, sc: HM_MAJP, lo: 24, v: .075, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'bell' },
+  bgm_big: { bpm: 148, root: 131, sc: HM_MAJP, lo: 24, v: .105, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'bell' },
     prog: [[0, 'M'], [7, 'M'], [9, 'm'], [5, 'M'], [0, 'M'], [7, 'M'], [5, 'M'], [7, 'M']],
     bass: 'x.ox.ox.x.ox.ox.', arp: '0.1.2.3.2.1.0.1.', stab: 'x..x..x.x..x..x.', pad: 1,
     mel: ['5.5.7.6.5.5.4.2.4.4.6.5.4.4.3.1.', '5.7.8.7.5.4.5.7.7.5.7.5.4.3.4.5.', '8.8.7.5.7.5.4.5.8.8.7.5.7.9.8.7.', '5.5.7.6.5.5.4.2.4.4.6.5.8.8.7.5.'],
     dr: { k: 'x...x...x...x...', s: '', c: '....x.......x...', h: 'x.x.x.x.x.x.x.x.', o: '..x...x...x...x.' }, fill: { s: '....x...x.x.xxxx', t: '' },
     lay: { lead: '11111111', arp: '10101111', pad: '11111111', bass: '11111111' } },
-  bgm_rush: { bpm: 164, root: 82.4, sc: HM_MINP, lo: 36, v: .07, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'sq' },
+  bgm_rush: { bpm: 164, root: 82.4, sc: HM_MINP, lo: 36, v: .10, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'sq' },
     prog: [[0, 'm'], [8, 'M'], [3, 'M'], [10, 'M'], [0, 'm'], [8, 'M'], [10, 'M'], [10, 'M']],
     bass: 'x.xxx.oxx.xxx.o5', arp: '0.1.2.1.0.1.2.4.', stab: 'x...x...x...x...', pad: 1,
     mel: ['3.3.4.3.1.3.4.5.4.3.1.0.1.3.4.3.', '5.5.6.5.3.5.6.7.6.5.3.2.3.5.6.5.', '7.7.8.7.5.7.8.9.8.7.5.4.5.7.8.7.', '5.6.7.8.7.6.5.3.4.5.6.5.3.2.1.0.'],
     dr: { k: 'x..xx..xx..xx.x.', s: '....x.......x...', c: '', h: 'x.x.x.x.x.x.x.xx', o: '..x...x...x...x.' }, fill: { s: '....x...x.x.xxxx', t: '' },
     lay: { lead: '11111111', arp: '11111111', pad: '11111111', bass: '11111111' } },
-  bgm_pachi: { bpm: 118, root: 130.8, sc: HM_MAJP, lo: 24, v: .06, sw: .06, inst: { bass: 'fm', lead: 'ep', arp: 'bell' },
+  bgm_pachi: { bpm: 118, root: 130.8, sc: HM_MAJP, lo: 24, v: .085, sw: .06, inst: { bass: 'fm', lead: 'ep', arp: 'bell' },
     prog: [[0, 'M'], [9, 'm'], [5, 'M'], [7, 'M'], [0, 'M'], [9, 'm'], [5, 'M'], [7, 'M']],
     bass: 'x...x.o.x...x.5.', arp: '0.1.2.1.0.1.2.1.', stab: '', pad: 1,
     mel: ['4...5.7.5...4.2.4...5.7.8.7.5...', '5...7.8.7...5.4.2...4.5.4.2.1...', '7...8.9.8...7.5.7...8.9.a.9.7...', '8...7.5.7...5.4.5...4.2.1.0..1.2'],
     dr: { k: 'x...x...x...x...', s: '', c: '....x.......x...', h: '..x...x...x...x.', o: '' }, fill: { s: '....x.......x.xx', t: '' },
     lay: { lead: '01111111', arp: '00111111', pad: '11111111', bass: '11111111' } },
-  bgm_common: { bpm: 132, root: 146.8, sc: HM_MAJP, lo: 24, v: .062, sw: 0, inst: { bass: 'fm', lead: 'ep', arp: 'bell' },
+  bgm_common: { bpm: 132, root: 146.8, sc: HM_MAJP, lo: 24, v: .082, sw: 0, inst: { bass: 'fm', lead: 'ep', arp: 'bell' },
     prog: [[0, 'M'], [7, 'M'], [9, 'm'], [5, 'M'], [0, 'M'], [7, 'M'], [5, 'M'], [7, 'M']],
     bass: 'x.xox.xox.xox.x5', arp: '0.1.2.3.2.1.0.1.', stab: '....x.......x...', pad: 1,
     mel: ['5...7.8.7...5.4.5...7.8.9.8.7...', '8...7.5.7...8.9.8...7.5.4.5.7...', '9...8.7.5...7.8.9...a.9.8.7.5...', '7...5.4.5...7.8.7...5.4.2.4.5...'],
     dr: { k: 'x...x...x...x...', s: '....x.......x...', c: '', h: 'x.x.x.x.x.x.x.x.', o: '..x...x...x...x.' }, fill: { s: '....x...x.x.xxxx', t: '' },
     lay: { lead: '01111111', arp: '00111111', pad: '11111111', bass: '11111111' } },
-  bgm_pachi_rush: { bpm: 156, root: 110, sc: HM_MINP, lo: 24, v: .072, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'bell' },
+  bgm_pachi_rush: { bpm: 156, root: 110, sc: HM_MINP, lo: 24, v: .10, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'bell' },
     prog: [[0, 'm'], [8, 'M'], [10, 'M'], [7, 'm'], [0, 'm'], [8, 'M'], [10, 'M'], [7, 'm']],
     bass: 'x.ox.ox.x.ox.oxx', arp: '0.1.2.3.2.1.0.1.', stab: 'x..x..x.x..x..x.', pad: 1,
     mel: ['5.5.6.5.3.5.6.7.6.5.3.2.3.5.3.2.', '5.7.8.7.5.7.8.9.8.7.5.4.5.7.5.4.', '9.9.8.7.5.7.8.7.9.9.8.7.5.4.5.7.', '8.7.5.7.8.9.a.9.8.7.5.4.3.2.1.0.'],
@@ -24918,7 +24923,7 @@ function pcSaved(ctx) {
     const j = raw.S.jp; S.jp = null;
     if (j && typeof j === 'object' && ['open', 'round', 'gap', 'end'].includes(j.state)) { S.jp = { kind: j.kind ? 1 : 0, r: pcInt(j.r, 0, 10), cnt: pcInt(j.cnt, 0, 99), t: pcClamp(+j.t || 0, 0, 60), state: j.state, n: pcInt(j.n, 0, 1e5), pay: pcInt(j.pay, 0, 1e7), d: Array.isArray(j.d) ? j.d.map(x => pcInt(x, 1, PACHI_DIG)).slice(0, 3) : [7, 7, 7] }; if (S.jp.d.length < 3) S.jp.d = [7, 7, 7]; }
     if (S.mode !== 1) S.mode = 0;
-    S.jt = S.mode ? 0 : pcInt(raw.S.jt, 0, 100);                                                          /* (v3.1: the spins left of the short time) */
+    S.jt = S.mode ? 0 : pcInt(raw.S.jt, 0, 100); S.wait = pcClamp(+raw.S.wait || 0, 0, 3);                                                          /* (v3.1: the spins left of the short time) */
     const h = raw.hv === 2 && raw.h != null ? pcClamp(+raw.h || 0, 0, 1) : PC_PRE.l;                                /* (v3.1: the board is new, so the handle of an older record means nothing on it: it starts at the usual place) */
     return { S, rate: [1, 2, 5, 10, 50].includes(+raw.rate) ? +raw.rate : (ctx.rate && ctx.rate.pachi > 0 ? ctx.rate.pachi : 1), h,      /* (the rate of a record is one of the old values the player could choose before v3.0, else the rate of the store: the balls on the board are paid back at the rate they were shot at) */ fast: raw.fast ? 1 : 0, view: raw.view === 'fit' ? 'fit' : raw.view === 'tall' ? 'tall' : '', fly: pcInt(raw.fly, 0, 150), digits: Array.isArray(raw.digits) ? raw.digits.map(x => pcInt(x, 1, PACHI_DIG)).slice(0, 3) : null };
   } catch (e) { return null; }
@@ -25228,7 +25233,7 @@ function pcGov(ts) {
   if (PC.gem > 27) { if (++PC.gn > 45) pcLite(); } else PC.gn = 0;
 }
 function pcLite() { PC.lite = true; pcSize(); }
-const pcBusy = () => PC.W.balls.length || PC.ps.length || PC.rg.length || PC.S.spin || PC.S.jp || PC.down || PC.auto || PC.aimUntil > performance.now();
+const pcBusy = () => PC.W.balls.length || PC.ps.length || PC.rg.length || PC.S.spin || PC.S.jp || PC.S.wait > 0 || PC.down || PC.auto || PC.aimUntil > performance.now();
 function pcFrame(ts) {
   if (!PC) return; PC.raf = 0; PC.inF = 1;
   try { pcFrameBody(ts); } finally { if (PC) PC.inF = 0; }
@@ -25316,7 +25321,7 @@ function pcLcdFrame(dt) {
   let D = PC.dir; if (!D || D.sp !== sp) D = pcDirBind(sp);
   const f = Math.min(1, sp.t / sp.dur), tl = D.tl;
   if (sp.t >= D.fzT) {                                                                                       /* (the freeze keeps the screen as it is) */
-    PC.rollT -= dt; if (PC.rollT <= 0) { PC.rollT = (sp.reach && f > .46 ? .13 : .07); PC.roll = (PC.roll + 1 + ((PC.rnd() * 3) | 0)) % PACHI_DIG; }
+    PC.rollT -= dt; if (PC.rollT <= 0) { let iv = .07; if (f > tl.stp[2] && f < tl.stp[1]) { const u = (f - tl.stp[2]) / (tl.stp[1] - tl.stp[2]); iv = .09 + .55 * u * u * u; } PC.rollT = iv; PC.roll = (PC.roll + 1 + ((PC.rnd() * 3) | 0)) % PACHI_DIG; }   /* (v3.1f: the last digit slows down little by little and stops, it does not stop dead at full speed) */
     const frz = sp.t < D.frzT;                                                                               /* (a pseudo-spin: the three digits stop for a moment and then roll again) */
     for (let i = 0; i < 3; i++) { const rl = f < tl.stp[i] && !frz; pcDigit(i, frz && f < tl.stp[i] ? ((D.junk + D.ch * 2 + i * 3) % PACHI_DIG) + 1 : rl ? ((PC.roll + i * 3) % PACHI_DIG) + 1 : sp.d[i], rl); }
     PC.digits = [PC.dg[0]._v, PC.dg[1]._v, PC.dg[2]._v];
@@ -25829,8 +25834,9 @@ function foxReelImg(k) {
 /* the four aces of the reels: the fox card A as a wide plate (the reel cells are wide and low) cut round the face, in a frame of the colour of the suit, with a big A and the mark (false: no fox cards, the drawn ace is used) */
 const FOX_ACE_C = [['#5a6cff', '#1a1f80'], ['#ff4057', '#8a0a1e'], ['#27c46a', '#0a602e'], ['#ffb02a', '#a44e00']];
 function foxAceCard(g, id, lin) {
-  if (!HAS_FOX || !CARD_ART.FR14) return false;
-  const im = slImg('FR14'); if (!im.complete || !im.naturalWidth) return false;
+  const key = ['S14', 'H14', 'C14', 'D14'][id - 1];   /* (v3.1f: each suit has its own ace picture - the same fox card was used for all four, so they could not be told apart while aiming) */
+  if (!HAS_FOX || !(CARD_ART[key] || CARD_ART.FR14)) return false;
+  const im = slImg(CARD_ART[key] ? key : 'FR14'); if (!im.complete || !im.naturalWidth) return false;
   const C = FOX_ACE_C[id - 1], w = 168, h = 100, sw = im.naturalWidth, sh = Math.min(im.naturalHeight, sw * h / w), sy = Math.min(im.naturalHeight - sh, im.naturalHeight * .085);
   g.save(); slRR(g, -w / 2, -h / 2, w, h, 16); g.clip(); g.drawImage(im, 0, sy, sw, sh, -w / 2, -h / 2, w, h); g.restore();
   slRR(g, -w / 2, -h / 2, w, h, 16); g.lineWidth = 10; g.strokeStyle = lin(-h / 2, h / 2, C[0], C[1]); g.stroke();
@@ -26257,11 +26263,13 @@ const slKick = () => { if (SL && !SL.raf) { SL.last = performance.now(); SL.raf 
 
 /* ---------- the game ---------- */
 function slBet() { return SL.S.rep ? 0 : SLOT_BET; }
+/* (v3.1f: the lever was pulled without a bet - the MAX BET button flashes so the order MAX BET -> lever is clear; a replay game bets by itself, so only the lever is needed there) */
+function slBetHint() { const b = SL.root.querySelector('.slm-max'); if (b) { b.classList.remove('hint'); void b.offsetWidth; b.classList.add('hint'); } SL.ctx.sfx('click'); buzz(10); slUi(); }
 function slCanLever() { return !!SL && !SL.G && !SL.leaving && performance.now() >= SL.busyUntil; }
 function slLever() {
   if (!slCanLever()) return;
-  const need = slBet();                                                                         /* (v3.1: the 3 medals of a game come from the medals of the player: MAX BET puts them in, the lever does it too when that was not done) */
-  if (need && SL.bet < need) { if (SL.med >= need - SL.bet) { SL.med -= need - SL.bet; SL.bet = need; } else { SL.auto = false; slUi(); sandNeed(); return; } }
+  const need = slBet();                                                                         /* (v3.1f: every game is MAX BET (3 medals) then the lever, like a real machine - the lever no longer bets by itself; a replay game needs no bet, and the auto player bets for itself) */
+  if (need && SL.bet < need) { if (SL.auto && SL.med >= need - SL.bet) { SL.med -= need - SL.bet; SL.bet = need; } else if (SL.med + SL.bet < need) { SL.auto = false; slUi(); sandNeed(); return; } else { slBetHint(); return; } }
   SL.bet = 0; slMedSync();
   const G = SL.fo ? foxBegin('fox', SL.S, SL.ctx.setting, SLX.rnd) : slotBegin('rush', SL.S, SL.ctx.setting, SLX.rnd);
   SL.G = G; SL.stopAt = performance.now() + 300; SL.pay = 0; SL.win = 0;
@@ -26390,12 +26398,13 @@ function slUi() {
   SL.btn.forEach((b, i) => { const on = spinning && SL.G.pos[i] === slN && !SL.reels[i].hold; b.disabled = !on; b.setAttribute('aria-disabled', String(!on)); });
   
   SL.autoB.setAttribute('aria-pressed', String(!!SL.auto)); SL.autoB.classList.toggle('on', !!SL.auto);
+  { const mb = SL.root.querySelector('.slm-max'), full = !SL.G && (SL.S.rep || SL.bet >= slBet()); if (mb) { mb.classList.toggle('full', !!full); mb.setAttribute('aria-pressed', String(!!full)); } }
   SL.root.querySelector('.slm-bgm').setAttribute('aria-pressed', String(HA.on));
   slLed(); slLamps(); sandRefresh();
 }
 /* the red displays: Zaka in hand, the bet of a game, what the last game paid (in medals) */
 function slBonusLeft() { const S = SL.S; if (!S) return 0; return S.mode ? Math.max(0, S.gain | 0) : (S.bgn | 0); }
-function slLed() { if (!SL) return; const q = k => SL.root.querySelector('.led[data-k="' + k + '"]'); hallLedSet(q('cr'), SL.med); hallLedSet(q('bet'), SL.fo ? (SL.bet || slBet()) : slBonusLeft()); hallLedSet(q('win'), SL.win | 0); }
+function slLed() { if (!SL) return; const q = k => SL.root.querySelector('.led[data-k="' + k + '"]'); hallLedSet(q('cr'), SL.med); hallLedSet(q('bet'), SL.fo ? (SL.G || SL.S.rep ? SLOT_BET : SL.bet) : slBonusLeft()); hallLedSet(q('win'), SL.win | 0); }
 /* the lever: swipe it down (the knob follows the finger; at 80% of the way the game starts, and the knob springs back when the finger leaves). A quick flick of 44px or more also pulls it.
    A tap, a click, or Space / Enter pulls it too (the knob drops by itself), so it can be used without swiping. --lv (0..1) is how far it is pulled; the picture is made in CSS. */
 const SL_PULL = 72;
@@ -26481,8 +26490,8 @@ function slLbarHtml() {                                                         
 }
 function slLamps() {
   const L = SL.root.querySelector('.slm-sl, .at-ll'); if (!L) return;
-  const spinning = !!SL.G, can = slCanLever(), broke = !spinning && slBet() > SL.med + SL.bet, bet = SL.bet > 0 || spinning || (can && !broke);
-  const on = { b1: bet, b2: bet, b3: bet, ins: broke, start: can && !broke, rep: !spinning && !!SL.S.rep, wait: spinning && SL.btn.every(b => b.disabled) };
+  const spinning = !!SL.G, can = slCanLever(), broke = !spinning && slBet() > SL.med + SL.bet, nBet = spinning || SL.S.rep ? SLOT_BET : SL.bet, needBet = !spinning && slBet() > 0 && SL.bet < slBet();
+  const on = { b1: nBet >= 1, b2: nBet >= 2, b3: nBet >= 3, ins: broke || needBet, start: can && !broke && !needBet, rep: !spinning && !!SL.S.rep, wait: spinning && SL.btn.every(b => b.disabled) };
   SL.root.querySelectorAll('.slm-sl [data-lp], .at-ll [data-lp]').forEach(e => { const v = on[e.dataset.lp] ? '1' : '0'; if (e.dataset.on !== v) e.dataset.on = v; });
 }
 /* the medals that were paid pile up in the tray (at most 26 are drawn; a bet takes one away) */
@@ -26625,7 +26634,7 @@ function slSizeAt() {
   const apply = (H, W) => { SL.W = W; SL.H = H; R.style.setProperty('--slh', H + 'px'); R.style.setProperty('--slw', W + 'px'); };
   const width = () => { const cs = getComputedStyle(rw), gap = parseFloat(cs.columnGap) || 4; return Math.max(40, Math.floor((rw.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2 * gap) / 3)); };
   /* [height of a reel cell / its width (a wide, flat window: the reels grow sideways, not upward), height of the picture panel (cqw), the fit level] */
-  const cfg = [[.46, 0], [.45, 0], [.44, 1], [.42, 1], [.4, 2], [.38, 2], [.36, 2]];
+  const cfg = [[.56, 0], [.54, 0], [.52, 1], [.5, 1], [.47, 2], [.44, 2], [.42, 2]];   /* (v3.1f: the reels of the AT machine are a little bigger) */
   let W = 0, H = 0, ex = 0;
   for (const c of cfg) {
     if (c[1]) R.dataset.fit = String(c[1]); else R.removeAttribute('data-fit');
@@ -26670,7 +26679,7 @@ function slUnmount() {
 }
 /* the buttons */
 ACTIONS.sllever = () => { if (!SL) return; if (slCanLever()) slLvTap(); slLever(); };
-ACTIONS.slmax = () => { if (!SL || !slCanLever()) return; const need = slBet(); if (!need || SL.bet >= need) return; if (SL.med < need) { sandNeed(); return; } SL.med -= need; SL.bet = need; SL.ctx.sfx('click'); hallSnd('pc_coin'); slMedSync(); slUi(); };
+ACTIONS.slmax = () => { if (!SL || SL.G || SL.leaving) return; const need = slBet(); if (!need || SL.bet >= need) return; if (SL.med < need - SL.bet) { sandNeed(); return; } SL.med -= need - SL.bet; SL.bet = need; SL.ctx.sfx('click'); hallSnd('pc_coin'); slMedSync(); slUi(); };   /* (v3.1f: MAX BET also works while a scene is running, and it tops up a part bet from the credit) */
 ACTIONS.slsand = () => { if (SL) { if (sandIsOpen()) sandClose(); else sandOpen('r'); } };
 ACTIONS.slstop = el => slStop(+el.dataset.r | 0);
 ACTIONS.slauto = () => { if (!SL) return; SL.auto = !SL.auto; slUi(); if (SL.auto) { if (SL.G) slAutoStops(); else slAutoLever(); } };
