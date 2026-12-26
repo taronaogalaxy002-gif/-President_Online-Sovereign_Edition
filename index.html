@@ -2677,6 +2677,9 @@ html[data-zaka] .zkmbtn[aria-pressed="true"] { background: linear-gradient(180de
 .slb:disabled { cursor: default; box-shadow: 0 5px 0 #121018, 0 9px 12px rgba(0, 0, 0, .5); }
 .slb:disabled::before { background: radial-gradient(circle at 34% 24%, #7a5a5e 0, #3a161c 42%, #1d080d 100%); box-shadow: inset 0 -5px 7px rgba(0, 0, 0, .55); }
 .slb:disabled span, .slb:disabled small { opacity: .55; }
+.slb.wait::before { background: radial-gradient(circle at 34% 24%, #8a5a4a 0, #4a2418 45%, #241008 100%); box-shadow: inset 0 -5px 7px rgba(0,0,0,.55), 0 0 8px rgba(255,150,60,.35); }
+.slb.queued::before { background: radial-gradient(circle at 34% 24%, #fff3d0 0, #ffb02e 35%, #c25e00 75%, #5c2a00 100%); box-shadow: inset 0 -5px 7px rgba(0,0,0,.4), 0 0 20px rgba(255,176,46,.95); }
+.slb.dn { transform: translateY(4px); box-shadow: 0 1px 0 #121018, 0 3px 6px rgba(0,0,0,.6); }
 .slm-row { display: flex; gap: 8px; align-items: center; }
 .slm-bet { margin: 0; flex: 1; min-width: 0; font-size: .8rem; font-weight: 700; color: #ffe08a; line-height: 1.25; }
 .slm-auto, .pcm-fast { min-height: 54px; min-width: 82px; display: flex; align-items: center; gap: 6px; justify-content: center; color: #fff; border-radius: 10px; background: linear-gradient(#4a4660, #25222f); border: 2px solid #8d8aa0; box-shadow: 0 3px 0 #0b0910; }
@@ -26272,12 +26275,13 @@ function slLever() {
   if (need && SL.bet < need) { if (SL.auto && SL.med >= need - SL.bet) { SL.med -= need - SL.bet; SL.bet = need; } else if (SL.med + SL.bet < need) { SL.auto = false; slUi(); sandNeed(); return; } else { slBetHint(); return; } }
   SL.bet = 0; slMedSync();
   const G = SL.fo ? foxBegin('fox', SL.S, SL.ctx.setting, SLX.rnd) : slotBegin('rush', SL.S, SL.ctx.setting, SLX.rnd);
-  SL.G = G; SL.stopAt = performance.now() + SL_LEVER_MS + 300; SL.pay = 0; SL.win = 0;
+  SL.G = G; SL.stopAt = performance.now() + SL_LEVER_MS + 300; SL.pay = 0; SL.win = 0; SL.early = [0, 0, 0]; SL.medDisp = null;
+  slT(slUi, SL_LEVER_MS + 310);   /* (the stop buttons light up when presses start to count, not when the reels start) */
   SL.waitUntil = performance.now() + SL_WAIT_MS; slT(slUi, SL_WAIT_MS + 30);
   SL.lcd.dataset.sub = ''; SL.lines.querySelectorAll('.on').forEach(e => e.classList.remove('on'));
   SL.reels.forEach(r => { r.hold = true; r.st = 'idle'; r.cv.classList.remove('spin'); });
   hallSnd('sl_lever'); buzz(18);
-  if (!G.fz) slT(() => { if (!SL || SL.G !== G) return; SL.reels.forEach(r => { r.hold = false; r.st = 'spin'; r.t0 = performance.now(); r.cv.classList.add('spin'); }); hallSnd('sl_spin'); slKick(); slUi(); }, SL_LEVER_MS);   /* (the freeze preview starts the reels itself, later) */
+  if (!G.fz) slT(() => { if (!SL || SL.G !== G) return; SL.reels.forEach(r => { r.hold = false; r.st = 'spin'; r.t0 = performance.now(); r.cv.classList.add('spin'); }); hallSnd('sl_spin'); buzz(30); slKick(); slUi(); }, SL_LEVER_MS);   /* (2026-12-27: a short buzz the moment the reels actually start, after the lever beat) */   /* (the freeze preview starts the reels itself, later) */
   slPreview(G);
   slSave(); slUi();
   if (SL.auto) slAutoStops();
@@ -26288,9 +26292,9 @@ function slPreview(G) {
   if (G.fz) {                                                                                    /* the freeze: everything stops, the stage goes dark and cracks */
     slBusy(2600); SL.lcd.dataset.k = 'frz'; hallBgm(''); hallSnd('sl_frz'); buzz([40, 30, 80]);
     slSay(t('sl.frz'), t('sl.frz.s'), { sz: 'l', ico: 'bolt' }); slFlash('w'); slShake(900);
-    SL.reels.forEach(r => { r.hold = true; }); SL.stopAt = performance.now() + 2600;
+    SL.reels.forEach(r => { r.hold = true; }); SL.stopAt = performance.now() + 2600; slT(slUi, 2610);
     SL.reels.forEach(r => { r.st = 'idle'; r.cv.classList.remove('spin'); });
-    slT(() => { SL.reels.forEach(r => { r.hold = false; r.st = 'spin'; r.t0 = performance.now(); r.cv.classList.add('spin'); }); slUi(); hallSnd('sl_spin'); slKick(); slSay(t('sl.frz.go'), '', { sz: 'l', ico: 'crown' }); slSpawn('burst', 26, { y: 60 }); if (SL.auto) slAutoStops(); }, 1500);
+    slT(() => { SL.reels.forEach(r => { r.hold = false; r.st = 'spin'; r.t0 = performance.now(); r.cv.classList.add('spin'); }); slUi(); hallSnd('sl_spin'); buzz(30); slKick(); slSay(t('sl.frz.go'), '', { sz: 'l', ico: 'crown' }); slSpawn('burst', 26, { y: 60 }); if (SL.auto) slAutoStops(); }, 1500);
     SL.lamp = true; slLamp(true, true); return;
   }
   if (G.fresh && pre.lamp === 1) { SL.lamp = true; slT(() => slLamp(true, true), 280); }
@@ -26317,10 +26321,17 @@ function slLamp(on, anim) {
   if (on && anim) { slClass(SL.root.querySelector('.slm-sign') || SL.root.querySelector('.at-cap'), 'chase', 2600); hallSnd('sl_gogo'); buzz([20, 40, 20]); slClass(SL.lampEl, 'slpop', 900); slSpawn('burst', 12, { x: SLFX.w * .5, y: SLFX.h * .55 }); }
 }
 function slStop(r) {
-  const G = SL && SL.G; if (!G || G.pos[r] !== slN || performance.now() < SL.stopAt || SL.reels[r].hold) return;
+  const G = SL && SL.G; if (!G || G.pos[r] !== slN) return;
+  if (performance.now() < SL.stopAt || SL.reels[r].hold) {                                       /* (2026-12-27: a press before the buttons start to count - the left button, pressed first and fastest - used to be thrown away in silence. Keep it and stop the reel the moment presses count) */
+    if (!SL.early) SL.early = [0, 0, 0];
+    if (!SL.early[r]) { SL.early[r] = 1; SL.btn[r].classList.add('queued'); buzz(8);
+      slT(() => { if (SL && SL.early) SL.early[r] = 0; if (SL && SL.G === G) slStop(r); }, Math.max(10, SL.stopAt - performance.now() + 10)); }
+    return;
+  }
+  if (SL.early) SL.early[r] = 0;
   const R = SL.reels[r], press = slMod(Math.ceil(R.pos - 1e-6), slN), q = slotStop(G, r, press);
   R.tgt = R.pos + slMod(q - R.pos, slN); R.st = 'slide';
-  SL.btn[r].disabled = true; SL.btn[r].setAttribute('aria-disabled', 'true'); buzz(8);
+  SL.btn[r].disabled = true; SL.btn[r].classList.remove('queued', 'wait', 'dn'); SL.btn[r].setAttribute('aria-disabled', 'true'); buzz(8);
 }
 function slSettleCheck() {
   const G = SL.G; if (!G || G.done < 3 || SL.reels.some(r => r.st === 'slide' || r.st === 'spin')) return;
@@ -26330,7 +26341,7 @@ function slSettle() {
   const G = SL.G; if (!G || G.settled) return; G.settled = 1;
   const S = SL.S, rate = SL.rate, res = SL.fo ? foxSettle(S, G) : slotSettle(S, G), st = SLOT_SERIES[SL.fo ? 'fox' : 'rush'].strips, W = slotWinLines(st, G.pos), pay = res.pay;
   SL.G = null; SL.sit.g++; if (res.start) SL.sit.h++;
-  if (pay) { SL.med += pay; slMedSync(); }
+  if (pay) { const from = SL.med; SL.med += pay; slMedSync(); slCreditTick(from, pay); }
   SL.sit.s = Math.max(SL.sit.s, S.run + (S.mode ? S.gain : 0)); SL.win = pay;
   /* the lines that paid */
   W.lines.forEach(x => { const e = SL.lines.querySelector(`[data-l="${x.l}"]`); if (e) e.classList.add('on'); });
@@ -26397,7 +26408,7 @@ function slUi() {
   const can = slCanLever(), spinning = !!SL.G;
   if (!SL.lvDown) { SL.lever.disabled = !can; SL.lever.setAttribute('aria-disabled', String(!can)); }          /* (not while a finger is on the lever: a disabled button would lose the swipe) */
   SL.lever.querySelector('.lv-t').textContent = t(can ? 'sl.lever.sw' : spinning ? 'sl.lever.busy' : 'sl.lever.wait');
-  SL.btn.forEach((b, i) => { const on = spinning && SL.G.pos[i] === slN && !SL.reels[i].hold; b.disabled = !on; b.setAttribute('aria-disabled', String(!on)); });
+  SL.btn.forEach((b, i) => { const live = spinning && SL.G.pos[i] === slN, on = live && !SL.reels[i].hold && performance.now() >= SL.stopAt; b.disabled = !live; b.classList.toggle('wait', live && !on); if (!live) b.classList.remove('queued', 'dn'); b.setAttribute('aria-disabled', String(!on)); });   /* (2026-12-27: before presses count the button is dim but still pressable, so an early press is kept instead of swallowed by a disabled button) */
   
   SL.autoB.setAttribute('aria-pressed', String(!!SL.auto)); SL.autoB.classList.toggle('on', !!SL.auto);
   { const mb = SL.root.querySelector('.slm-max'), full = !SL.G && (SL.S.rep || SL.bet >= slBet()); if (mb) { mb.classList.toggle('full', !!full); mb.setAttribute('aria-pressed', String(!!full)); } }
@@ -26406,7 +26417,7 @@ function slUi() {
 }
 /* the red displays: Zaka in hand, the bet of a game, what the last game paid (in medals) */
 function slBonusLeft() { const S = SL.S; if (!S) return 0; return S.mode ? Math.max(0, S.gain | 0) : (S.bgn | 0); }
-function slLed() { if (!SL) return; const q = k => SL.root.querySelector('.led[data-k="' + k + '"]'); hallLedSet(q('cr'), SL.med); hallLedSet(q('bet'), SL.fo ? (SL.G || SL.S.rep ? SLOT_BET : SL.bet) : slBonusLeft()); hallLedSet(q('win'), SL.win | 0); }
+function slLed() { if (!SL) return; const q = k => SL.root.querySelector('.led[data-k="' + k + '"]'); hallLedSet(q('cr'), SL.medDisp != null ? SL.medDisp : SL.med); hallLedSet(q('bet'), SL.fo ? (SL.G || SL.S.rep ? SLOT_BET : SL.bet) : slBonusLeft()); hallLedSet(q('win'), SL.win | 0); }
 /* the lever: swipe it down (the knob follows the finger; at 80% of the way the game starts, and the knob springs back when the finger leaves). A quick flick of 44px or more also pulls it.
    A tap, a click, or Space / Enter pulls it too (the knob drops by itself), so it can be used without swiping. --lv (0..1) is how far it is pulled; the picture is made in CSS. */
 const SL_PULL = 72;
@@ -26505,6 +26516,13 @@ function slTray() {                                                             
 }
 /* the medals of the player changed: the displays, the tray, the sand, and the note that keeps them over a reload */
 function slMedSync() { if (!SL) return; slTray(); slLed(); sandRefresh(); sandPendSet(SL.sdA); }
+function slCreditTick(from, pay) {                                                              /* (2026-12-27: the credit display counts up one medal at a time with the payout, like a real machine; the medals themselves are already settled) */
+  if (!SL || pay <= 1) return; const step = Math.max(28, Math.min(80, 900 / pay)); let n = 0;
+  SL.medDisp = from; slLed();
+  const tick = () => { if (!SL || SL.medDisp == null) return; n++; SL.medDisp = Math.min(SL.med, from + n); slLed();
+    if (SL.medDisp < SL.med) slT(tick, step); else { SL.medDisp = null; slLed(); } };
+  slT(tick, step);
+}
 const slSandSpec = ctx => ({ k: 'm', rate: ctx.rate && ctx.rate.slot > 0 ? ctx.rate.slot : 1, units: [25, 50, 100] });
 const SL_M7 = '<svg class="m7" viewBox="0 0 100 64" aria-hidden="true"><path d="M10 6H97L67 60H38L63 27H10Z" fill="#e3140d" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M10 6H97L67 60H38L63 27H10Z" fill="#e3140d" stroke="#9a6600" stroke-width="5" stroke-linejoin="round"/><path d="M10 6H97L67 60H38L63 27H10Z" fill="#e3140d"/><path d="M16 13H88M84 15L60 53M76 15L53 49" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M52 21L56 31L67 35L56 39L52 49L48 39L37 35L48 31Z" fill="#ffe51f" stroke="#7a4a00" stroke-width="2" stroke-linejoin="round"/></svg>';
 
@@ -26601,6 +26619,12 @@ function slMount(el, ctx) {
   if (ctx.series.id === 'fox') foxRefs();                                                      /* (v3.1: the fox slot: the HUD and the scene of the screen) */
   if (SL.G) SL.G.settled = 0;
   SL.lvSwallow = -1e9; SL.lvDown = false; SL.lv = 0; slLvInit();
+  SL.btn.forEach((b, r) => { b.addEventListener('pointerdown', e => {                          /* (2026-12-27: a stop button answers when it is pressed down, not when the finger lifts - and a finger that slides off still counts, like a real button) */
+      if (!SL || b.disabled || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      b.classList.add('dn'); b.dataset.swallow = String(performance.now()); slStop(r);
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, () => b.classList.remove('dn')));
+  });
   slSize(); slFxFit(); slRedraw(); slCounters(); slUi(); slT(() => { if (!SL) return; const w = SL.W, h = SL.H; slSize(); if (SL.W !== w || SL.H !== h) slRedraw(); slFxFit(); slHome(); }, 80);
   SL.lamp = S.pend > 0; slLamp(SL.lamp, false);
   SL.root.dataset.mode = S.mode === 1 ? 'big' : S.mode === 2 ? 'reg' : S.rush > 0 ? 'rush' : '';
@@ -26681,9 +26705,9 @@ function slUnmount() {
 }
 /* the buttons */
 ACTIONS.sllever = () => { if (!SL) return; if (slCanLever()) slLvTap(); slLever(); };
-ACTIONS.slmax = () => { if (!SL || SL.G || SL.leaving) return; const need = slBet(); if (!need || SL.bet >= need) return; if (SL.med < need - SL.bet) { sandNeed(); return; } SL.med -= need - SL.bet; SL.bet = need; SL.ctx.sfx('click'); hallSnd('pc_coin'); slMedSync(); slUi(); };   /* (v3.1f: MAX BET also works while a scene is running, and it tops up a part bet from the credit) */
+ACTIONS.slmax = () => { if (!SL || SL.G || SL.leaving) return; SL.medDisp = null; const need = slBet(); if (!need || SL.bet >= need) return; if (SL.med < need - SL.bet) { sandNeed(); return; } SL.med -= need - SL.bet; SL.bet = need; SL.ctx.sfx('click'); hallSnd('pc_coin'); slMedSync(); slUi(); };   /* (v3.1f: MAX BET also works while a scene is running, and it tops up a part bet from the credit) */
 ACTIONS.slsand = () => { if (SL) { if (sandIsOpen()) sandClose(); else sandOpen('r'); } };
-ACTIONS.slstop = el => slStop(+el.dataset.r | 0);
+ACTIONS.slstop = el => { if (performance.now() - (+el.dataset.swallow || 0) < 600) return; slStop(+el.dataset.r | 0); };   /* (the click after a pointerdown press is the same press; keyboard Enter/Space still comes through here) */
 ACTIONS.slauto = () => { if (!SL) return; SL.auto = !SL.auto; slUi(); if (SL.auto) { if (SL.G) slAutoStops(); else slAutoLever(); } };
 ACTIONS.slbgm = () => { hallBgmSwitch(!HA.on); if (SL) { slUi(); hallBgm(slBgmFor()); } };
 HALL_ENGINE.slot = { mount: slMount, unmount: slUnmount, leave: slLeave };
