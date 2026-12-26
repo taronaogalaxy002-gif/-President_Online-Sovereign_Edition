@@ -23181,7 +23181,7 @@ function zmjBoot() {
 window.addEventListener('hashchange', () => { try { if (/[#&]zkr=/.test(location.hash)) zmjBoot(); } catch (e) {} });
 /* the blueprint of the board (units of the board: 300 x 316): the nails, the window of the liquid crystal and the side parts, read from the diagram of the Umi machine (the left half; the lower band is mirrored by the board).
    Made by tools/board/detect3.py (the nails), trace_strings.py (the strings of nails that are drawn almost touching are laid exactly straight and evenly), build_bp2.py and relax2.js (the gaps between different things are opened to a ball), not by hand: do not edit the numbers. */
-const PACHI_BP = {"W":300,"H":316,"xc":156,"nails":[[59.52,67.09,0],[57.75,70.07,0],[56,73.05,0],[54.28,76.03,0],[48.77,82.48,0],[50.42,85.54,0],[58.03,83.1,0],[53.33,92.99,0],[51.25,95.94,0],[49.18,98.89,0],[123.2,97.67,0],[125.53,97.67,0],[43.9,104.9,0],[41.81,107.57,0],[39.73,110.23,0],[54.2,105.22,0],[51.94,107.78,0],[46.93,113.87,0],[44.7,116.47,0],[50.42,130.67,0],[50.43,134.32,0],[50.44,137.96,0],[17.29,132.41,0],[19.05,135.3,0],[20.81,138.18,0],[32.06,140.13,0],[34.07,143.09,0],[25.58,145.47,0],[27.87,148.14,0],[14.48,145.1,0],[16.65,147.85,0],[18.82,150.61,0],[20.99,153.36,0],[52.77,158.42,0],[32.38,154.77,0],[34.61,157.47,0],[25.46,159.99,0],[27.73,162.62,0],[29.99,165.26,0],[49.98,165.6,0],[52.47,167.87,0],[19.83,167.7,0],[21.99,170.37,0],[35,171.46,0],[36.91,174.13,0],[54.97,182.17,0],[54.97,185.58,0],[54.97,189,0],[54.97,192.42,0],[45.76,185.14,0],[46.27,188.54,0],[46.79,191.94,0],[55.6,219.8,0],[58.5,221.47,0],[76.47,226.43,0],[79.8,228.13,0],[235.53,226.43,0],[232.2,228.13,0],[87.98,230.83,1],[91.06,232.31,1],[94.14,233.78,1],[97.23,235.26,1],[100.31,236.74,1],[103.39,238.21,1],[224.02,230.83,1],[220.94,232.31,1],[217.86,233.78,1],[214.77,235.26,1],[211.69,236.74,1],[208.61,238.21,1],[74.68,239.77,0],[242.2,237.1,1],[238.77,239.1,1],[110.78,242.57,1],[113.86,244.05,1],[116.94,245.54,1],[120.02,247.03,1],[123.1,248.51,1],[126.18,250,1],[201.22,242.57,1],[198.14,244.05,1],[195.06,245.54,1],[191.98,247.03,1],[188.9,248.51,1],[185.82,250,1],[87.37,245.01,1],[90.43,246.51,1],[93.5,248.01,1],[96.56,249.51,1],[224.63,245.01,1],[221.57,246.51,1],[218.5,248.01,1],[215.44,249.51,1],[76.22,250.07,0],[72.96,252.4,0],[235.86,249.94,1],[239.12,252.27,1],[131.4,256.18,1],[134.33,258.15,1],[180.6,256.18,1],[177.67,258.15,1],[103.6,253.65,1],[106.66,255.15,1],[109.72,256.64,1],[112.78,258.14,1],[115.84,259.63,1],[118.9,261.13,1],[208.4,253.65,1],[205.34,255.15,1],[202.28,256.64,1],[199.22,258.14,1],[196.16,259.63,1],[193.1,261.13,1],[98.73,262.3,1],[95.47,265,1],[213.27,262.3,1],[216.53,265,1],[126.29,265.66,1],[129.36,267.12,1],[132.43,268.59,1],[135.49,270.05,1],[185.71,265.66,1],[182.64,267.12,1],[179.57,268.59,1],[176.51,270.05,1],[122.79,273.18,1],[125.11,275.5,1],[127.43,277.82,1],[189.21,273.18,1],[186.89,275.5,1],[184.57,277.82,1],[118.16,280.2,1],[120.83,282.83,1],[193.84,280.2,1],[191.17,282.83,1],[135.4,62.07,0],[32.05,92,0],[43.6,92,0],[38.49,98.97,0],[26.85,103.37,0],[82.1,104.2,0],[128.21,105.36,0],[30.44,110.97,0],[124.49,112.44,0],[35.87,117.57,0],[129.47,128.2,0],[44.37,143.13,0],[39.4,149.83,0],[44.96,156.4,0],[16.56,160.07,0],[39.75,163.7,0],[44.39,171.31,0],[26.81,176.97,0],[21.7,184.63,0],[30.54,184.55,0],[27.13,191.78,0],[36.23,191.6,0],[23.72,199.16,0],[32.73,199.23,0],[29.47,206.87,0],[142.13,260.35,1],[169.87,260.35,1],[111.69,274.38,1],[200.31,274.38,1],[122.66,287.16,1],[189.34,287.16,1],[130.77,285.41,1],[181.23,285.41,1]],"lcd":[[156,22],[131.7,28],[115,36.3],[103.3,44],[93.3,54.7],[78.3,68],[66.3,82],[63.3,98],[60.3,114.7],[58,138],[58.7,151.3],[66.3,160.7],[70.3,168],[69.7,184.7],[75,198.7],[88.3,204.7],[111.7,210.7],[135,213.7],[156,214.7]],"wind":[[48.6,211.3]],"ledge":[[67.3,233.7],[61,266.3],[59.7,270],[61.7,279.7],[72.3,284.7],[73,290]],"pk5":[[75.7,258],[98.7,271.3]]};
+const PACHI_BP = {"W":300,"H":316,"xc":156,"nails":[[59.52,67.09,0],[57.75,70.07,0],[56,73.05,0],[54.28,76.03,0],[48.77,82.48,0],[50.42,85.54,0],[58.03,83.1,0],[53.33,92.99,0],[51.25,95.94,0],[49.18,98.89,0],[123.2,97.67,0],[125.53,97.67,0],[43.9,104.9,0],[41.81,107.57,0],[39.73,110.23,0],[54.2,105.22,0],[51.94,107.78,0],[46.93,113.87,0],[44.7,116.47,0],[50.42,130.67,0],[50.43,134.32,0],[50.44,137.96,0],[17.29,132.41,0],[19.05,135.3,0],[20.81,138.18,0],[32.06,140.13,0],[34.07,143.09,0],[25.58,145.47,0],[27.87,148.14,0],[14.48,145.1,0],[16.65,147.85,0],[18.82,150.61,0],[20.99,153.36,0],[52.77,158.42,0],[32.38,154.77,0],[34.61,157.47,0],[25.46,159.99,0],[27.73,162.62,0],[29.99,165.26,0],[49.98,165.6,0],[52.47,167.87,0],[19.83,167.7,0],[21.99,170.37,0],[35,171.46,0],[36.91,174.13,0],[54.97,182.17,0],[54.97,185.58,0],[54.97,189,0],[54.97,192.42,0],[45.76,185.14,0],[46.27,188.54,0],[46.79,191.94,0],[55.6,219.8,0],[58.5,221.47,0],[76.47,226.43,0],[79.8,228.13,0],[235.53,226.43,0],[232.2,228.13,0],[87.98,230.83,1],[91.06,232.31,1],[94.14,233.78,1],[97.23,235.26,1],[100.31,236.74,1],[103.39,238.21,1],[224.02,230.83,1],[220.94,232.31,1],[217.86,233.78,1],[214.77,235.26,1],[211.69,236.74,1],[208.61,238.21,1],[74.68,239.77,0],[242.2,237.1,1],[238.77,239.1,1],[110.78,242.57,1],[113.86,244.05,1],[116.94,245.54,1],[120.02,247.03,1],[123.1,248.51,1],[126.18,250,1],[201.22,242.57,1],[198.14,244.05,1],[195.06,245.54,1],[191.98,247.03,1],[188.9,248.51,1],[185.82,250,1],[87.37,245.01,1],[90.43,246.51,1],[93.5,248.01,1],[96.56,249.51,1],[224.63,245.01,1],[221.57,246.51,1],[218.5,248.01,1],[215.44,249.51,1],[76.22,250.07,0],[72.96,252.4,0],[235.86,249.94,1],[239.12,252.27,1],[131.4,256.18,1],[134.33,258.15,1],[180.6,256.18,1],[177.67,258.15,1],[103.6,253.65,1],[106.66,255.15,1],[109.72,256.64,1],[112.78,258.14,1],[115.84,259.63,1],[118.9,261.13,1],[208.4,253.65,1],[205.34,255.15,1],[202.28,256.64,1],[199.22,258.14,1],[196.16,259.63,1],[193.1,261.13,1],[98.73,262.3,1],[95.47,265,1],[213.27,262.3,1],[216.53,265,1],[126.29,265.66,1],[129.36,267.12,1],[132.43,268.59,1],[135.49,270.05,1],[185.71,265.66,1],[182.64,267.12,1],[179.57,268.59,1],[176.51,270.05,1],[122.79,273.18,1],[125.11,275.5,1],[127.43,277.82,1],[189.21,273.18,1],[186.89,275.5,1],[184.57,277.82,1],[118.16,280.2,1],[120.83,282.83,1],[193.84,280.2,1],[191.17,282.83,1],[135.4,62.07,0],[32.05,92,0],[43.6,92,0],[38.49,98.97,0],[26.85,103.37,0],[82.1,104.2,0],[128.21,105.36,0],[30.44,110.97,0],[124.49,112.44,0],[35.87,117.57,0],[129.47,128.2,0],[44.37,143.13,0],[39.4,149.83,0],[44.96,156.4,0],[16.56,160.07,0],[39.75,163.7,0],[44.39,171.31,0],[26.81,176.97,0],[21.7,184.63,0],[30.54,184.55,0],[27.13,191.78,0],[36.23,191.6,0],[23.72,199.16,0],[32.73,199.23,0],[29.47,206.87,0],[139,262.5,1],[173,262.5,1],[111.69,274.38,1],[200.31,274.38,1],[122.66,287.16,1],[189.34,287.16,1],[130.77,285.41,1],[181.23,285.41,1]],"lcd":[[156,22],[131.7,28],[115,36.3],[103.3,44],[93.3,54.7],[78.3,68],[66.3,82],[63.3,98],[60.3,114.7],[58,138],[58.7,151.3],[66.3,160.7],[70.3,168],[69.7,184.7],[75,198.7],[88.3,204.7],[111.7,210.7],[135,213.7],[156,214.7]],"wind":[[48.6,211.3]],"ledge":[[67.3,233.7],[57,266.3],[55.7,270],[57.7,279.7],[68.3,284.7],[69,290]],"pk5":[[75.7,258],[98.7,271.3]]};
 /* ================= ZAKA UI (v2.9): the switch of Zaka mode on the menu, the badge of a table in its lobby, the terms (once), the Ready check and the chat's "send Zaka" (see 182) ================= */
 const zakaNeed = cfg => zakaStake(cfg, cfg.seats);
 /* the top left of the lobby of a Zaka table: a badge (a table is a Zaka room for good, so there is nothing to switch), the Zaka this device holds and the terms */
@@ -23384,12 +23384,12 @@ const PACHI_SERIES = {
       rail: [150, 152, 141, 20, 215],                                                               /* the dome: its middle, the radius of the path of a ball (the lane between the outer wall and the inner rail), where the guide rail ends on the right (degrees above the horizontal), and where a shot enters it (degrees: 215 = the lower left) */
       wall: 4.5,                                                                                     /* the outer wall is this much outside the path of the ball */
       lane: 265, outY: 294,                                                                          /* the right lane: x of its inner wall; the y where a ball that has not been caught is out */
-      warp: [36.3, 131.4, 4.6], warpGap: 16.5, warpP: .40, warpOut: [14, 50, .8, 62],                                                            /* the warp (the mouth in the left side of the screen): x, y, radius; the part of the balls that pass it and are let in (a ball must fall into it) */
-      pin: 1.1, laneNail: [15, .72, .30], bar: 0, drift: [232, .08, .15, 55],                                                                   /* the rows of the lower part lean toward START: from this height down, a ball that touches nails for this long (s) is pulled that way (x gravity) */
+      warp: [36.3, 131.4, 4.6], warpGap: 16.5, warpP: .55, warpOut: [14, 50, .8, 62],                                                            /* the warp (the mouth in the left side of the screen): x, y, radius; the part of the balls that pass it and are let in (a ball must fall into it) */
+      pin: 1.1, laneNail: [15, .72, .30], bar: 0, drift: [232, .22, .15, 55],                                                                   /* the rows of the lower part lean toward START: from this height down, a ball that touches nails for this long (s) is pulled that way (x gravity) */
       drop: [[34.6, 114.8], [40.9, 106.4], [38.6, 108.6], [43.5, 103]],                              /* nails of the blueprint that are left out (x, y of the nail in the blueprint): the four that stood over the gate of the warp and swept the balls away from it */
       wind: [[48.6, 211.3, 10, 3, 2.0, 0]],                                                        /* the windmill beside the lower edge of the screen: x, y, the length of a blade, blades, turns (rad/s), where it starts */
       sideGap: 9.2,                                                                               /* the distance of the two nails over the mouth of each pocket of the sides (the blueprint has 7.6, which no ball can pass) */
-      heso: { gap: 9, y: 256.3, h: 12 },                                                        /* START: the width of its mouth, its y, the depth of the pocket (v3.1f: the two life nails beside the mouth are gone - balls stopped and bounced on them; the mouth, the drift and the warp were retuned by simulation so the entry rate stays at the real-machine level) */
+      heso: { gap: 13.5, y: 256.3, h: 12 },                                                        /* START: the width of its mouth, its y, the depth of the pocket (v3.1f: the two life nails beside the mouth are gone - balls stopped and bounced on them; the mouth, the drift and the warp were retuned by simulation so the entry rate stays at the real-machine level) */
       stage: [20, 226, 5],                                                                           /* the stage under the screen: half width, y, drop of its hump (the balls that are warped here roll off to one side or the other) */
       att: [148, 14, 16], den: [238, 14]                                                            /* the bays in the inner wall of the lane: the y of the attacker (and its height, its depth), of the electric tulip (and its height) */
     },
@@ -23402,21 +23402,21 @@ const PACHI_SERIES = {
 const PACHI_B = {};
 function pachiBoard(id) {
   if (PACHI_B[id]) return PACHI_B[id];
-  const segs = [], pins = [], seg = (a, b, c, d, e) => segs.push({ x1: a, y1: b, x2: c, y2: d, e: e == null ? .34 : e }), G = PACHI_SERIES[id].geo, BP = PACHI_BP, H = PACHI_H, rad = Math.PI / 180;
+  const segs = [], pins = [], seg = (a, b, c, d, e, f) => segs.push({ x1: a, y1: b, x2: c, y2: d, e: e == null ? .34 : e, f }), G = PACHI_SERIES[id].geo, BP = PACHI_BP, H = PACHI_H, rad = Math.PI / 180;
   const [cx, cy, Rc, te, fa] = G.rail, Rw = Rc + G.wall, xc = BP.xc, LN = G.lane, outY = G.outY, PR = G.pin;
   /* the outer wall: from the lower left (where a shot enters) over the dome and the right side, down the lane to the floor */
   const dome = a => [cx + Rw * Math.cos(a * rad), cy - Rw * Math.sin(a * rad)];
-  for (let a = fa; a > 0; a -= 5) { const p = dome(a), q = dome(Math.max(0, a - 5)); seg(p[0], p[1], q[0], q[1], .35); }
+  for (let a = fa; a > 0; a -= 5) { const p = dome(a), q = dome(Math.max(0, a - 5)); seg(p[0], p[1], q[0], q[1], .35, 1); }
   seg(cx + Rw, cy, cx + Rw, outY + 14, .35);
   /* the window of the screen (a polygon; the left half is the blueprint, the right half its mirror image) */
   const half = BP.lcd, poly = half.concat(half.slice(0, -1).reverse().map(q => [2 * xc - q[0], q[1]]));
-  for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length]; if (a[0] !== b[0] || a[1] !== b[1]) seg(a[0], a[1], b[0], b[1]); }
+  for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length]; if (a[0] !== b[0] || a[1] !== b[1]) seg(a[0], a[1], b[0], b[1], null, 1); }
   const lx0 = Math.min.apply(null, poly.map(q => q[0])), lx1 = Math.max.apply(null, poly.map(q => q[0])), lpk = poly[0][1], lbt = Math.max.apply(null, poly.map(q => q[1]));
   const lsh = half.find(q => q[0] === lx0) || half[9], lcy = lsh[1];
   /* the ledge in the lower left (a plate that is not part of the field: the balls roll along its top to the pocket under its tip) */
-  const led = BP.ledge, tip = led[0], sl = (led[0][1] - 227.7) / (led[0][0] - 17.4);
+  const led = BP.ledge, tip = led[0], sl = (led[0][1] - 222) / (led[0][0] - 17.4);
   let xa = 4, xb = tip[0]; for (let i = 0; i < 40; i++) { const xm = (xa + xb) / 2, ym = tip[1] - sl * (tip[0] - xm); if (Math.hypot(xm - cx, ym - cy) > Rw) xa = xm; else xb = xm; }
-  seg(xb, tip[1] - sl * (tip[0] - xb), tip[0], tip[1], .3); for (let i = 0; i + 1 < led.length; i++) seg(led[i][0], led[i][1], led[i + 1][0], led[i + 1][1], .3);
+  seg(xb, tip[1] - sl * (tip[0] - xb), tip[0], tip[1], .3, 1); for (let i = 0; i + 1 < led.length; i++) seg(led[i][0], led[i][1], led[i + 1][0], led[i + 1][1], .3, 1);
   /* the stage under the screen: a hump (the balls that are warped here roll off to one side or the other) */
   const [sh, sy, sd] = G.stage; seg(xc - sh, sy + sd, xc, sy, .3); seg(xc, sy, xc + sh, sy + sd, .3);
   /* the lane on the right: its inner wall (it has two bays: the attacker and the electric tulip), a roof from the screen to it, a column of nails in the middle */
@@ -23478,7 +23478,7 @@ function pachiRail(h, rnd, id) {
   h = Math.max(0, Math.min(1, +h || 0)); const j = 1 + ((rnd ? rnd() : .5) - .5) * .024;
   let u, th = 0, foul = false;
   if (h < PACHI_FOUL) { foul = true; u = -2 * g * Hf * (1 - Math.max(.08, h / PACHI_FOUL)) * j; }
-  else if (h < PACHI_RIGHT) { const k = (h - PACHI_FOUL) / (PACHI_RIGHT - PACHI_FOUL), a = 176 - Math.pow(k, 1.7) * 68; u = Math.min(3 * gR * Math.sin(a * rad) * j, 2.94 * gR); }
+  else if (h < PACHI_RIGHT) { const k = (h - PACHI_FOUL) / (PACHI_RIGHT - PACHI_FOUL), a = 176 - Math.pow(k, 1.25) * 68; u = Math.min(3 * gR * Math.sin(a * rad) * j, 2.94 * gR); }
   else u = Math.max(3 * gR * (1.04 + .30 * (h - PACHI_RIGHT) / (1 - PACHI_RIGHT)) * j, 3.03 * gR);
   const pts = [], ang = s => th0 - s / Rc / rad, v2s = s => u - 2 * gR * Math.sin(ang(s) * rad);
   const pos = s => { const a = ang(s) * rad; return [cx + Rc * Math.cos(a), cy - Rc * Math.sin(a)]; };
@@ -23531,14 +23531,14 @@ function pachiStep(Wd, dt, ev) {
     const vn = b.vx * nx + b.vy * ny; if (vn < 0) { const ee = -vn < 14 ? 0 : e; b.vx -= (1 + ee) * vn * nx; b.vy -= (1 + ee) * vn * ny; const tx2 = -ny, ty2 = nx, vt2 = (b.vx * tx2 + b.vy * ty2) * .08; b.vx -= vt2 * tx2; b.vy -= vt2 * ty2; if (ee === 0 && !Wd.nokick) b.vx += (Wd.rnd() - .5) * PACHI_SHAKE; if (-vn > 60) { Wd.nail++; if (-vn > Wd.nailV) { Wd.nailV = -vn; Wd.nx = b.x; Wd.ny = b.y; } } }
     return true;
   };
-  const hitSeg = (b, x1, y1, x2, y2, e, px, py, om) => {                                          /* a ball against a rail (a blade turns round (px, py) at om rad/s: its speed is taken where the ball touches it) */
+  const hitSeg = (b, x1, y1, x2, y2, e, px, py, om, roll) => {                                          /* a ball against a rail (a blade turns round (px, py) at om rad/s: its speed is taken where the ball touches it) */
     const dx = x2 - x1, dy = y2 - y1, L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((b.x - x1) * dx + (b.y - y1) * dy) / L)) : 0, cx = x1 + t * dx, cy = y1 + t * dy;
     const ex = b.x - cx, ey = b.y - cy, rr = R + .9, d2 = ex * ex + ey * ey; if (d2 >= rr * rr) return false;
     const d = Math.sqrt(d2) || 1e-6; let nx = ex / d, ny = ey / d;
     if (d2 < 1e-10) { nx = -dy; ny = dx; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l; }
     b.x = cx + nx * rr; b.y = cy + ny * rr;
     const sx = om ? -om * (cy - py) : 0, sy = om ? om * (cx - px) : 0, rvx = b.vx - sx, rvy = b.vy - sy, vn = rvx * nx + rvy * ny;
-    if (vn < 0) { const ee = -vn < 14 ? 0 : e, tx = -ny, ty = nx, vt = rvx * tx + rvy * ty; b.vx = sx + (rvx - (1 + ee) * vn * nx) - vt * tx * .06; b.vy = sy + (rvy - (1 + ee) * vn * ny) - vt * ty * .06; if (-vn > 90) { Wd.nail++; if (-vn > Wd.nailV) { Wd.nailV = -vn; Wd.nx = b.x; Wd.ny = b.y; } } }
+    if (vn < 0) { const ee = -vn < 14 ? 0 : e, tx = -ny, ty = nx, vt = rvx * tx + rvy * ty; b.vx = sx + (rvx - (1 + ee) * vn * nx) - vt * tx * .06; b.vy = sy + (rvy - (1 + ee) * vn * ny) - vt * ty * .06; if (roll && Math.abs(vt) < 45) { const ra = PACHI_G * ty * PACHI_DT * 1.6; b.vx += tx * ra; b.vy += ty * ra; }   /* (v3.1g: a ball rolling on a slope - the dome, the roof of the screen, the ledge - is helped downhill a little, so it does not creep and catch; fast balls are untouched) */ if (-vn > 90) { Wd.nail++; if (-vn > Wd.nailV) { Wd.nailV = -vn; Wd.nx = b.x; Wd.ny = b.y; } } }
     return true;
   };
   for (let i = 0; i < bs.length; i++) {
@@ -23549,7 +23549,7 @@ function pachiStep(Wd, dt, ev) {
       hit = 0;
       for (let yy = Math.max(0, cy - 1); yy <= Math.min(GH - 1, cy + 1); yy++) for (let xx = Math.max(0, cx - 1); xx <= Math.min(GW - 1, cx + 1); xx++) {
         const ip = B.gp[yy * GW + xx]; for (let k = 0; k < ip.length; k++) { const p = B.pins[ip[k]]; if (hitPin(b, p.x, p.y, p.r, PACHI_PE)) hit++; }
-        const is = B.gs[yy * GW + xx]; for (let k = 0; k < is.length; k++) { const s = B.segs[is[k]]; if (hitSeg(b, s.x1, s.y1, s.x2, s.y2, s.e)) hit++; }
+        const is = B.gs[yy * GW + xx]; for (let k = 0; k < is.length; k++) { const s = B.segs[is[k]]; if (hitSeg(b, s.x1, s.y1, s.x2, s.y2, s.e, 0, 0, 0, s.f)) hit++; }
       }
       if (hit < 2) break;
     }
@@ -23608,7 +23608,7 @@ function pachiStep(Wd, dt, ev) {
         let hi = null, cxx = Math.floor(b.x / CS), cyy = Math.floor(b.y / CS);
         for (let yy = Math.max(0, cyy - 1); yy <= Math.min(GH - 1, cyy + 1); yy++) for (let xx = Math.max(0, cxx - 1); xx <= Math.min(GW - 1, cxx + 1); xx++) for (const ip of B.gp[yy * GW + xx]) { const p = B.pins[ip]; if (Math.hypot(b.x - p.x, b.y - p.y) < R + p.r + 1.2 && (!hi || p.y < hi.y)) hi = p; }
         const kk = Math.min(b.kk | 0, 4), dir = hi && Math.abs(b.x - hi.x) > .3 ? (b.x > hi.x ? 1 : -1) : (Wd.rnd() < .5 ? -1 : 1);
-        b.vx += dir * (40 + Wd.rnd() * 30 + 25 * kk); b.vy -= 70 + Wd.rnd() * 40 + 30 * kk; b.kk = (b.kk | 0) + 1; b.still = 0; b.ax = undefined;
+        b.vx += dir * (35 + Wd.rnd() * 25 + 20 * kk); b.vy -= 18 + Wd.rnd() * 14 + 10 * kk; b.kk = (b.kk | 0) + 1; b.still = 0; b.ax = undefined;
       }
     }
   }
@@ -23634,13 +23634,13 @@ function pachiEntry(ser, S, set, rnd, src) {
     else { let c, e; do c = 1 + Math.floor(rnd() * PACHI_DIG); while (c === a && rnd() < .85); do e = 1 + Math.floor(rnd() * PACHI_DIG); while (e === a && c === a); d = [a, c, e]; if (d[0] === d[1] && d[1] === d[2]) d[2] = (d[2] % PACHI_DIG) + 1; }
   }
   const sc = src === 'den' || src === 'd' ? 'd' : 's', sp = { hit: hit ? 1 : 0, kind, reach, d, t: 0, dur: 0, src: sc };                     /* (v3.1: the spins that wait are counted per entry: 4 from START, 4 from the electric tulip; they run in the order they came in) */
-  if (!S.spin && !S.jp && !(S.wait > 0)) { S.spin = sp; sp.dur = pachiDur(ser, S, reach); return { pay: PACHI_PAY.start, started: sp }; }
+  if (!S.spin && !S.jp && !(S.wait > 0)) { S.spin = sp; sp.t = -.25; sp.dur = pachiDur(ser, S, reach); return { pay: PACHI_PAY.start, started: sp }; }   /* (v3.1g: a beat between the ball going in and the digits starting to turn) */
   if (S.hold.filter(h => (h.src || 's') === sc).length < ser.hold) { S.hold.push(sp); return { pay: PACHI_PAY.start, held: S.hold.length }; }
   return { pay: PACHI_PAY.start, full: 1 };
 }
 /* time passes (dt seconds of game time): the spin ends, the jackpot goes on. Returns the events. */
 function pachiTick(ser, S, dt, ev, Wd) {
-  if (S.wait > 0 && !S.spin && !S.jp) { S.wait -= dt; if (S.wait <= 0) { S.wait = 0; if (S.hold.length) { const n = S.hold.shift(); n.dur = pachiDur(ser, S, n.reach); S.spin = n; ev.push({ k: 'spin' }); } } }   /* (v3.1f: after a miss the digits stay stopped for a beat before the next spin starts) */
+  if (S.wait > 0 && !S.spin && !S.jp) { S.wait -= dt; if (S.wait <= 0) { S.wait = 0; if (S.hold.length) { const n = S.hold.shift(); n.t = -.25; n.dur = pachiDur(ser, S, n.reach); S.spin = n; ev.push({ k: 'spin' }); } } }   /* (v3.1f: after a miss the digits stay stopped for a beat before the next spin starts) */
   if (S.spin) {
     const sp = S.spin; sp.t += dt;
     if (sp.t >= sp.dur) {
@@ -23669,7 +23669,7 @@ function pachiTick(ser, S, dt, ev, Wd) {
         const kind = j.kind; if (S.hist[0]) S.hist[0].out = j.pay | 0; S.jp = null; S.g = 0;
         if (kind) { S.mode = 1; S.st = ser.st; S.jt = 0; } else { if (S.mode) { S.mode = 0; } S.st = 0; S.jt = ser.sup.jt[j.d && j.d[0]] || 70; if (!kind) { S.best = Math.max(S.best, S.run); S.run = 0; S.chain = 0; } }
         ev.push({ k: 'jpDone', kind, mode: S.mode, st: S.st, jt: S.jt });
-        if (S.hold.length) { const n = S.hold.shift(); n.dur = pachiDur(ser, S, n.reach); S.spin = n; ev.push({ k: 'spin' }); }
+        if (S.hold.length) { const n = S.hold.shift(); n.t = -.25; n.dur = pachiDur(ser, S, n.reach); S.spin = n; ev.push({ k: 'spin' }); }
       }
     }
   }
@@ -24956,7 +24956,7 @@ function pcPolyPath(g, P) { g.beginPath(); P.forEach((q, i) => g[i ? 'lineTo' : 
 function pcPlayPath(g, B, add) {                                                                         /* the field inside the outer wall: the dome (from the foot of the launch lane over the top to the right), the wall on the right, the bottom, and the plate in the lower left */
   const G = PC.ser.geo, cx = G.rail[0], cy = G.rail[1], Rw = G.rail[2] + G.wall, fa = G.rail[4] * Math.PI / 180, L = B.ledge;
   if (!add) g.beginPath(); g.moveTo(cx + Rw * Math.cos(fa), cy - Rw * Math.sin(fa)); g.arc(cx, cy, Rw, -fa, 0, false); g.lineTo(cx + Rw, PACHI_H); g.lineTo(L[5][0], PACHI_H); g.lineTo(L[5][0], L[5][1]);
-  for (let i = 4; i >= 0; i--) g.lineTo(L[i][0], L[i][1]); g.lineTo(26.4, 228.8); g.closePath();
+  for (let i = 4; i >= 0; i--) g.lineTo(L[i][0], L[i][1]); g.lineTo(26.4, 224.1); g.closePath();
 }
 function pcGem(g, x, y, r, c0, c1) {                                                               /* a jewel in a gold ring */
   const gg = g.createRadialGradient(x - r * .3, y - r * .35, .3, x, y, r); gg.addColorStop(0, '#fff'); gg.addColorStop(.35, c0); gg.addColorStop(1, c1);
@@ -25456,7 +25456,7 @@ function pcHndInit() {
   b.addEventListener('pointerdown', e => {
     if (!PC || (e.pointerType === 'mouse' && e.button !== 0)) return; P.id = e.pointerId; try { b.setPointerCapture(e.pointerId); } catch (_) {}
     const rs = !!(PC.S.jp && PC.S.jp.state === 'round');
-    PC.down = true; b.classList.add('dn'); PC.aimUntil = performance.now() + 1600; PC.cool = Math.min(PC.cool, 0); e.preventDefault();
+    PC.down = true; b.classList.add('dn'); PC.aimUntil = performance.now() + 1600; PC.cool = Math.max(PC.cool, .18);   /* (v3.1g: the first ball comes a beat after the handle is turned - the ball has to be fed) */ e.preventDefault();
     if (!rs) {                                                                                         /* the lever is taken where it is (at the left, or on its way back): the finger keeps its distance to it */
       PC.fin = true; PC.hl = PC.hm; PC.lvV = 0; PC.h = PC.hv = pcClamp(PC.hv < .06 && PC.hm >= PACHI_FOUL ? PC.hm : PC.hv, 0, 1);   /* (taken at rest: the lever goes to the strength that was held last, so a finger that only holds shoots at once; twist on to change it) */
       P.off = pcNorm(PC_HA0 + PC_HSPAN * PC.hv - phi(e).a); pcLvPaint();
@@ -25632,7 +25632,7 @@ function pcMount(el, ctx) {
     const arrow = { ArrowLeft: -.04, ArrowDown: -.04, ArrowRight: .04, ArrowUp: .04 }[k];
     if (arrow !== undefined) { if (e.type !== 'keydown' || (PC.S.jp && PC.S.jp.state === 'round')) return; e.preventDefault(); pcTurn(PC.h + arrow, true); }
     else if ((k === 'Enter' || k === 'p' || k === 'P') && PC.pushD) { if (e.type !== 'keydown' || (e.target && /^(BUTTON|A)$/.test(e.target.tagName || ''))) return; e.preventDefault(); pcPush(); }
-    else if (k === ' ') { if (e.target && /^(BUTTON|A)$/.test(e.target.tagName || '')) return; e.preventDefault(); PC.down = e.type === 'keydown'; if (PC.down) { PC.cool = Math.min(PC.cool, 0); pcKick(); } }
+    else if (k === ' ') { if (e.target && /^(BUTTON|A)$/.test(e.target.tagName || '')) return; e.preventDefault(); PC.down = e.type === 'keydown'; if (PC.down) { PC.cool = Math.max(PC.cool, .18); pcKick(); } }
   };
   document.addEventListener('keydown', PC.onKey); document.addEventListener('keyup', PC.onKey);
   PC.onRz = () => { if (PC) { pcSize(); pcUi(); } }; window.addEventListener('resize', PC.onRz);
@@ -25652,7 +25652,7 @@ function pcUnmount() {
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.removeEventListener(ev, s.onFs)); hallAudioPanic();
 }
 /* the buttons */
-ACTIONS.pcauto = () => { if (!PC) return; PC.auto = !PC.auto; if (PC.auto) { PC.cool = Math.min(PC.cool, 0); pcKick(); } pcKnob(); pcUi(); };
+ACTIONS.pcauto = () => { if (!PC) return; PC.auto = !PC.auto; if (PC.auto) { PC.cool = Math.max(PC.cool, .18); pcKick(); } pcKnob(); pcUi(); };
 const PC_PRE = { l: .48, r: .92 };                                                                    /* the two presets: the left shot (the usual one) and the right shot (the gold part of the scale) */
 ACTIONS.pcpre = el => { if (!PC || (PC.S.jp && PC.S.jp.state === 'round')) return; pcTurn(PC_PRE[el.dataset.v] != null ? PC_PRE[el.dataset.v] : PC_PRE.l); };
 ACTIONS.pcfast = () => { if (!PC) return; PC.fast = PC.fast ? 0 : 1; pcUi(); pcSave(); PC.ctx.sfx('tick'); };
@@ -26073,7 +26073,7 @@ function slTopPay() {
      (at most 4 symbols further), the reel slides on to there and settles with a small bounce.
    - Every effect is bounded: the particles run only while there are some (one canvas, at most 140), the shake / flash are single CSS animations, nothing animates while the machine waits.
    - The state of the machine (its bonus that is waiting, the rush, the counters) and a game in progress are kept per machine and per business day on this device (so a reload does not eat a bet). */
-const SL_SPEED = 28, SL_ACE = ['S14', 'H14', 'C14', 'D14'], SL_IMG = {};
+const SL_SPEED = 28, SL_LEVER_MS = 260, SL_WAIT_MS = 4100,   /* (v3.1g: a real machine does not spin the moment the lever is hit - the lever sound and the lamps come first and the reels start a beat later; and one game takes at least 4.1 s (the wait), so the next lever does not work until then) */ SL_ACE = ['S14', 'H14', 'C14', 'D14'], SL_IMG = {};
 const SL_HINT = ['star', 'flame', 'bolt', 'crown', 'spark', 'gem'];                                  /* the six kinds of preview (the icons of the stage) */
 const SLX = { rnd: () => Math.random() };                                                            /* (the tests hand it seeded random numbers) */
 let SL = null;                                                                                       /* the machine that is open (null when none) */
@@ -26265,17 +26265,19 @@ const slKick = () => { if (SL && !SL.raf) { SL.last = performance.now(); SL.raf 
 function slBet() { return SL.S.rep ? 0 : SLOT_BET; }
 /* (v3.1f: the lever was pulled without a bet - the MAX BET button flashes so the order MAX BET -> lever is clear; a replay game bets by itself, so only the lever is needed there) */
 function slBetHint() { const b = SL.root.querySelector('.slm-max'); if (b) { b.classList.remove('hint'); void b.offsetWidth; b.classList.add('hint'); } SL.ctx.sfx('click'); buzz(10); slUi(); }
-function slCanLever() { return !!SL && !SL.G && !SL.leaving && performance.now() >= SL.busyUntil; }
+function slCanLever() { return !!SL && !SL.G && !SL.leaving && performance.now() >= SL.busyUntil && performance.now() >= (SL.waitUntil || 0); }
 function slLever() {
   if (!slCanLever()) return;
   const need = slBet();                                                                         /* (v3.1f: every game is MAX BET (3 medals) then the lever, like a real machine - the lever no longer bets by itself; a replay game needs no bet, and the auto player bets for itself) */
   if (need && SL.bet < need) { if (SL.auto && SL.med >= need - SL.bet) { SL.med -= need - SL.bet; SL.bet = need; } else if (SL.med + SL.bet < need) { SL.auto = false; slUi(); sandNeed(); return; } else { slBetHint(); return; } }
   SL.bet = 0; slMedSync();
   const G = SL.fo ? foxBegin('fox', SL.S, SL.ctx.setting, SLX.rnd) : slotBegin('rush', SL.S, SL.ctx.setting, SLX.rnd);
-  SL.G = G; SL.stopAt = performance.now() + 300; SL.pay = 0; SL.win = 0;
+  SL.G = G; SL.stopAt = performance.now() + SL_LEVER_MS + 300; SL.pay = 0; SL.win = 0;
+  SL.waitUntil = performance.now() + SL_WAIT_MS; slT(slUi, SL_WAIT_MS + 30);
   SL.lcd.dataset.sub = ''; SL.lines.querySelectorAll('.on').forEach(e => e.classList.remove('on'));
-  SL.reels.forEach(r => { r.st = 'spin'; r.t0 = performance.now(); r.cv.classList.add('spin'); });
-  hallSnd('sl_lever'); hallSndAt('sl_spin', 120); buzz(18); slKick();
+  SL.reels.forEach(r => { r.hold = true; r.st = 'idle'; r.cv.classList.remove('spin'); });
+  hallSnd('sl_lever'); buzz(18);
+  if (!G.fz) slT(() => { if (!SL || SL.G !== G) return; SL.reels.forEach(r => { r.hold = false; r.st = 'spin'; r.t0 = performance.now(); r.cv.classList.add('spin'); }); hallSnd('sl_spin'); slKick(); slUi(); }, SL_LEVER_MS);   /* (the freeze preview starts the reels itself, later) */
   slPreview(G);
   slSave(); slUi();
   if (SL.auto) slAutoStops();
@@ -26438,7 +26440,7 @@ function slLvInit() {
   b.addEventListener('click', e => { if (SL && performance.now() - SL.lvSwallow < 450) { e.stopPropagation(); e.preventDefault(); } });   /* (this listener runs before the page-wide one) */
 }
 /* the auto player: it pulls the lever and presses the stops (and it aims at the 7s when a bonus is waiting) */
-function slAutoLever() { if (!SL || !SL.auto || SL.G || SL.leaving) return; if (performance.now() < SL.busyUntil) { slT(slAutoLever, 400); return; } ACTIONS.sllever(); }
+function slAutoLever() { if (!SL || !SL.auto || SL.G || SL.leaving) return; const w = Math.max(SL.busyUntil, SL.waitUntil || 0) - performance.now(); if (w > 0) { slT(slAutoLever, Math.min(w + 30, 4500)); return; } ACTIONS.sllever(); }
 function slAutoStops() {
   const order = [0, 1, 2].sort(() => Math.random() - .5);
   order.forEach((r, i) => slT(() => {
@@ -26491,7 +26493,7 @@ function slLbarHtml() {                                                         
 function slLamps() {
   const L = SL.root.querySelector('.slm-sl, .at-ll'); if (!L) return;
   const spinning = !!SL.G, can = slCanLever(), broke = !spinning && slBet() > SL.med + SL.bet, nBet = spinning || SL.S.rep ? SLOT_BET : SL.bet, needBet = !spinning && slBet() > 0 && SL.bet < slBet();
-  const on = { b1: nBet >= 1, b2: nBet >= 2, b3: nBet >= 3, ins: broke || needBet, start: can && !broke && !needBet, rep: !spinning && !!SL.S.rep, wait: spinning && SL.btn.every(b => b.disabled) };
+  const on = { b1: nBet >= 1, b2: nBet >= 2, b3: nBet >= 3, ins: broke || needBet, start: can && !broke && !needBet, rep: !spinning && !!SL.S.rep, wait: performance.now() < (SL.waitUntil || 0) };
   SL.root.querySelectorAll('.slm-sl [data-lp], .at-ll [data-lp]').forEach(e => { const v = on[e.dataset.lp] ? '1' : '0'; if (e.dataset.on !== v) e.dataset.on = v; });
 }
 /* the medals that were paid pile up in the tray (at most 26 are drawn; a bet takes one away) */
