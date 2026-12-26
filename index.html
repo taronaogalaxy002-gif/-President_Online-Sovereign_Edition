@@ -114,7 +114,7 @@ select.in { appearance: none; background-image: linear-gradient(45deg, transpare
 .av { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: var(--fw-b); font-size: .85em; color: #fff; background: var(--avc, #667); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
 
 /* toast */
-#toast-root { position: fixed; left: 0; right: 0; bottom: calc(var(--s5) + env(safe-area-inset-bottom, 0px)); display: grid; justify-items: center; gap: var(--s2); z-index: 90; pointer-events: none; padding: 0 var(--s4); }
+#toast-root { position: fixed; left: 0; right: 0; top: calc(112px + env(safe-area-inset-top, 0px)); display: grid; justify-items: center; gap: var(--s2); z-index: 90; pointer-events: none; padding: 0 var(--s4); }
 .toast { max-width: min(92vw, 420px); padding: var(--s2) var(--s4); border-radius: var(--r); background: var(--panel2); border: 1px solid var(--line2); box-shadow: var(--shadow-2); animation: toast-in .2s ease-out; font-weight: var(--fw-b); }
 @keyframes toast-in { from { opacity: 0; transform: translateY(6px); } }
 
@@ -2812,7 +2812,7 @@ html[data-zaka] .zkmbtn[aria-pressed="true"] { background: linear-gradient(180de
 .pd.pop { animation: pcdpop .26s ease-out; }
 @keyframes pcdpop { 0% { transform: scale(1.2); } 100% { transform: none; } }
 /* a reach: the cards go small to the top and the action fills the screen */
-.pcm-lcd[data-k=reach] .pcm-dg, .pcm-lcd[data-k=reach2] .pcm-dg { position: absolute; top: auto; bottom: calc(var(--u) * 6.5); left: 50%; margin: 0; transform: translateX(-50%) scale(.3); transform-origin: 50% 100%; }          /* (the manga has the part above the pointed end; the three cards go small into the point) */
+.pcm-lcd[data-k=reach] .pcm-dg, .pcm-lcd[data-k=reach2] .pcm-dg { position: absolute; top: auto; bottom: calc(var(--bsh,0px) * .45 + var(--u) * 12); left: 50%; margin: 0; transform: translateX(-50%) scale(.82); transform-origin: 50% 100%; }          /* (the manga has the part above the pointed end; the three cards go small into the point) */
 .pcm-lcd[data-k=reach] .pdn, .pcm-lcd[data-k=reach2] .pdn { font-size: calc(var(--u) * 24); min-width: calc(var(--u) * 20); }
 .pcm-lcd[data-k=reach] .lm, .pcm-lcd[data-k=reach2] .lm, .pcm-lcd[data-k=reach] .ls, .pcm-lcd[data-k=reach2] .ls { display: none; }
 /* the pseudo-spin diamonds (only while a spin runs) */
@@ -2949,7 +2949,7 @@ html[data-zaka] .zkmbtn[aria-pressed="true"] { background: linear-gradient(180de
 .pcm-hold i[data-on="1"] { border-color: #fff; background: radial-gradient(circle at 35% 30%, #e0ffe6, #1fbf5a 55%, #0a6a30); box-shadow: 0 0 calc(var(--u) * 2) rgba(60, 230, 120, .9); }
 .pcm-hold i[data-on="1"][data-t="1"] { width: calc(var(--u) * 6.6); height: calc(var(--u) * 6.6); background: radial-gradient(circle at 35% 30%, #ffd9de, #ff2b4a 55%, #8a0018); box-shadow: 0 0 calc(var(--u) * 2.4) rgba(255, 60, 90, .95); }
 .pcm-hold i[data-on="1"][data-t="2"] { width: calc(var(--u) * 8.2); height: calc(var(--u) * 8.2); background: radial-gradient(circle at 35% 30%, #fffbe0, #ffc83a 55%, #a86a00); box-shadow: 0 0 0 calc(var(--u) * 1) #ffd54a, 0 0 0 calc(var(--u) * 1.8) rgba(255, 255, 255, .85), 0 0 calc(var(--u) * 3) #ffd54a; }
-.pcm-ban { position: absolute; left: 0; right: 0; top: 40%; z-index: 4; pointer-events: none; text-align: center; opacity: 0; line-height: 1.05; font: 900 italic calc(var(--lcw, 224px) * .36)/1.05 "Didot", "Bodoni 72", "Playfair Display", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif; color: #fff; letter-spacing: .03em; text-shadow: 0 0 18px #ffd54a, 0 4px 0 #7a0014, 0 0 3px #000; -webkit-text-stroke: 5px #7a0014; paint-order: stroke fill; }
+.pcm-ban { position: absolute; left: 0; right: 0; top: 40%; z-index: 4; pointer-events: none; text-align: center; opacity: 0; line-height: 1.05; font: 900 italic calc(var(--lcw, 224px) * .26)/1.05; white-space: nowrap; max-width: 96% "Didot", "Bodoni 72", "Playfair Display", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif; color: #fff; letter-spacing: .03em; text-shadow: 0 0 18px #ffd54a, 0 4px 0 #7a0014, 0 0 3px #000; -webkit-text-stroke: 5px #7a0014; paint-order: stroke fill; }
 /* the pop-out of a jackpot / of the rush: no writing, only light (rays, rings) and the pictures pop_char / pop_jp / pop_rush when there are some; it may leave the screen */
 .pcm-pop { position: absolute; left: 0; right: 0; top: 45%; height: 0; z-index: 5; pointer-events: none; display: none; --u: calc(var(--lcw, 224px) / 100); }
 .pcm-pop.on { display: block; }
@@ -3287,7 +3287,7 @@ html[data-fab] .rlpl { padding-left: 46px; }   /* (the first seat starts to the 
 .slm-lcd .fx-hud[data-ph="3"] .fh-ph { background: #d9192f; } .slm-lcd .fx-hud[data-ph="4"] .fh-ph { background: #b8860b; }
 .slm-lcd .fh-n { font-size: .78rem; font-weight: 800; text-shadow: 0 1px 2px #000; }
 .slm-lcd .fh-stk { display: flex; gap: 5px; margin-left: auto; }
-.slm-lcd .fh-stk i { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .1); box-sizing: border-box; }
+.slm-lcd .fh-stk i { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .1); box-sizing: border-box; }
 .slm-lcd .fh-stk i[data-c="0"] { background: radial-gradient(circle at 35% 30%, #e6ffe6, #1fb34a 70%); border-color: #bff5c8; }
 .slm-lcd .fh-stk i[data-c="1"] { background: radial-gradient(circle at 35% 30%, #ffe0e0, #e0262f 70%); border-color: #ffb8bd; }
 .slm-lcd .fh-stk i[data-c="2"] { background: radial-gradient(circle at 35% 30%, #fff8d0, #e0a400 70%); border-color: #ffe27a; }
@@ -3757,8 +3757,8 @@ html[data-sand] #lq, html[data-sand] .fabs { visibility: hidden; }
 .slm-row + .at-jw { margin-left: auto; }
 .at-deck, .at-lz, .at-side { display: none; }
 .slm[data-cab=at][data-fit="2"] .at-info { padding-top: 2.4cqw; } .slm[data-cab=at][data-fit="2"] .slm-lcd { padding-top: 6.6cqw; }
-.slm[data-cab=at] .lm[data-sz=m] { font-size: 4.6cqw; } .slm[data-cab=at] .lm[data-sz=l] { font-size: 5.8cqw; } .slm[data-cab=at] .lm[data-sz=xl] { font-size: 6.8cqw; }
-.slm[data-cab=at] .lm { min-height: 5.4cqw; } .slm[data-cab=at] .ls { min-height: 3.4cqw; font-size: 3cqw; margin-bottom: .6cqw; }
+.slm[data-cab=at] .lm[data-sz=m] { font-size: 5.4cqw; } .slm[data-cab=at] .lm[data-sz=l] { font-size: 6.8cqw; } .slm[data-cab=at] .lm[data-sz=xl] { font-size: 8cqw; }
+.slm[data-cab=at] .lm { min-height: 5.4cqw; } .slm[data-cab=at] .ls { min-height: 3.8cqw; font-size: 3.6cqw; margin-bottom: .6cqw; }
 .slm[data-cab=at] .slm-lcd .slm-reels { margin-top: 1.6cqw; }
 .slm[data-cab=at] .slm-lcd { padding-top: 8.4cqw; } .slm[data-cab=at][data-fit="2"] .slm-lcd { padding-top: 7.6cqw; }
 .slm[data-cab=at] .slm-lcd .slm-reels { margin-top: 2.4cqw; }
@@ -18523,8 +18523,11 @@ const App = {
 
 function toast(msg) {
   const r = $('#toast-root'); if (!r) return;
+  const old = Array.from(r.children).find(d => d.textContent === msg);
+  if (old) { clearTimeout(old._t); old._t = setTimeout(() => old.remove(), 2000); return; }
+  while (r.children.length >= 2) r.firstChild.remove();
   const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; r.appendChild(d);
-  setTimeout(() => d.remove(), 2800);
+  d._t = setTimeout(() => d.remove(), 2000);
 }
 function copyText(text) {
   const done = () => toast(t('copied'));
@@ -20704,7 +20707,7 @@ function sfxUi(a) {
   if (!a || SFX_QUIET.has(a)) return;
   sfx('click');
 }
-ACTIONS.sfxtoggle = () => { PREF.sfx = !PREF.sfx; LS.set('sfx', PREF.sfx ? '1' : '0'); if (PREF.sfx) { sfxEnv(); setTimeout(() => sfx('ding'), 30); } renderHeader(); if (Modal.id === 'look') renderModal(); };
+ACTIONS.sfxtoggle = () => { PREF.sfx = !PREF.sfx; LS.set('sfx', PREF.sfx ? '1' : '0'); if (typeof hallBgmSwitch === 'function' && typeof HA !== 'undefined' && HA.name) hallBgmSwitch(PREF.sfx && LS.get('hall.bgm', '1') !== '0'); if (PREF.sfx) { sfxEnv(); setTimeout(() => sfx('ding'), 30); } renderHeader(); if (Modal.id === 'look') renderModal(); };
 ACTIONS.sfxon = el => { PREF.sfx = el.dataset.v === '1'; LS.set('sfx', PREF.sfx ? '1' : '0'); if (PREF.sfx) { sfxEnv(); setTimeout(() => sfx('ding'), 30); } renderHeader(); renderModal(); };
 ACTIONS.sfxtest = () => { sfxEnv(); ['eight', 'card'].forEach((n, i) => setTimeout(() => sfx(n), i * 650)); };
 INPUTS.sfxv = (el, e) => {
@@ -23360,9 +23363,9 @@ function pcdTimeline(sp, fx, mode) {
    the DENCHU (a small pocket in the lane that opens during the electric support: it counts as START), the two WARPS on the roof of the case (a ball that falls in is let out again onto the stage).
    The lottery (per ball in START): a spin of three digits; a hit lines up three equal digits (odd = the rush, even = normal) and starts a jackpot of 10 rounds; the RUSH (kakuhen) makes the next hit
    easier for a number of spins. */
-const PACHI_PE = .55;
+const PACHI_PE = .42;
 const PACHI_R = 2.8, PACHI_G = 760, PACHI_W = 300, PACHI_H = 316, PACHI_DT = 1 / 240, PACHI_MAX = 150;
-const PACHI_SHAKE = 10;                                                                              /* the tremble of the machine: a ball that rests on a nail is given a random push of this size (units/s) at each contact, so that it does not sit in the notch between two close nails */
+const PACHI_SHAKE = 3;                                                                              /* the tremble of the machine: a ball that rests on a nail is given a random push of this size (units/s) at each contact, so that it does not sit in the notch between two close nails */
 const PACHI_KICKT = .3;                                                                              /* how long a ball may stay in one place (s) */
 const PACHI_DIG = 7;                                                                                /* the figures of the series: the cards A (1) to 7; odd = a jackpot with the rush (kakuhen), even = a jackpot with the short time (jitan) */
 const PACHI_PAY = { start: 3, side: 10, att: 15, den: 3 };
@@ -23377,25 +23380,25 @@ const PACHI_SERIES = {
       rail: [150, 152, 141, 20, 215],                                                               /* the dome: its middle, the radius of the path of a ball (the lane between the outer wall and the inner rail), where the guide rail ends on the right (degrees above the horizontal), and where a shot enters it (degrees: 215 = the lower left) */
       wall: 4.5,                                                                                     /* the outer wall is this much outside the path of the ball */
       lane: 265, outY: 294,                                                                          /* the right lane: x of its inner wall; the y where a ball that has not been caught is out */
-      warp: [36.3, 131.4, 4.6], warpGap: 16.5, warpP: 1, warpOut: [14, 70, .78, 72],                                                            /* the warp (the mouth in the left side of the screen): x, y, radius; the part of the balls that pass it and are let in (a ball must fall into it) */
-      pin: 1.1, laneNail: [15, .72, .30], bar: 0, drift: [232, 1.4, .3, 72],                                                                   /* the rows of the lower part lean toward START: from this height down, a ball that touches nails for this long (s) is pulled that way (x gravity) */
+      warp: [36.3, 131.4, 4.6], warpGap: 16.5, warpP: .55, warpOut: [14, 50, .8, 62],                                                            /* the warp (the mouth in the left side of the screen): x, y, radius; the part of the balls that pass it and are let in (a ball must fall into it) */
+      pin: 1.1, laneNail: [15, .72, .30], bar: 0, drift: [232, .2, .15, 55],                                                                   /* the rows of the lower part lean toward START: from this height down, a ball that touches nails for this long (s) is pulled that way (x gravity) */
       drop: [[34.6, 114.8], [40.9, 106.4], [38.6, 108.6], [43.5, 103]],                              /* nails of the blueprint that are left out (x, y of the nail in the blueprint): the four that stood over the gate of the warp and swept the balls away from it */
       wind: [[48.6, 211.3, 10, 3, 2.0, 0]],                                                        /* the windmill beside the lower edge of the screen: x, y, the length of a blade, blades, turns (rad/s), where it starts */
-      sideGap: 10.9,                                                                               /* the distance of the two nails over the mouth of each pocket of the sides (the blueprint has 7.6, which no ball can pass) */
-      heso: { gap: 15.2, y: 256.3, h: 12 },                                                        /* START: the distance of the two nails that make its mouth (the life nails), their y, the depth of the pocket */
+      sideGap: 9.2,                                                                               /* the distance of the two nails over the mouth of each pocket of the sides (the blueprint has 7.6, which no ball can pass) */
+      heso: { gap: 12.6, y: 256.3, h: 12 },                                                        /* START: the distance of the two nails that make its mouth (the life nails), their y, the depth of the pocket */
       stage: [20, 226, 5],                                                                           /* the stage under the screen: half width, y, drop of its hump (the balls that are warped here roll off to one side or the other) */
       att: [148, 14, 16], den: [238, 14]                                                            /* the bays in the inner wall of the lane: the y of the attacker (and its height, its depth), of the electric tulip (and its height) */
     },
     st: 60, rounds: 10, roundBalls: 10, roundTime: 24, hold: 4,                                     /* the spins of a rush, the rounds of a jackpot, the balls that end a round, its time limit (s), the spins that can wait */
     sup: { on: 1.5, off: .5, jt: { 2: 30, 4: 70, 6: 70 } },                                         /* the electric support (denchu): it opens for 'on' seconds and shuts for 'off' seconds, over and over, during the rush and the short time; the short time (jitan) after a jackpot without the rush: spins, by the digit of the jackpot (even digits 2 / 4 / 6) */
-    dur: { n: [5.2, 15, 27], r: [2.6, 8.5, 15] }                                                   /* the length of a spin (s): no reach / reach / super reach; normal / rush (v3.1: the reach and super reach are about 1.45 times as slow as before - the pages of the manga take their time) */
+    dur: { n: [10, 15, 27], r: [2.6, 8.5, 15] }                                                   /* the length of a spin (s): no reach / reach / super reach; normal / rush (v3.1: the reach and super reach are about 1.45 times as slow as before - the pages of the manga take their time) */
   }
 };
 /* ---- the board ---- */
 const PACHI_B = {};
 function pachiBoard(id) {
   if (PACHI_B[id]) return PACHI_B[id];
-  const segs = [], pins = [], seg = (a, b, c, d, e) => segs.push({ x1: a, y1: b, x2: c, y2: d, e: e == null ? .42 : e }), G = PACHI_SERIES[id].geo, BP = PACHI_BP, H = PACHI_H, rad = Math.PI / 180;
+  const segs = [], pins = [], seg = (a, b, c, d, e) => segs.push({ x1: a, y1: b, x2: c, y2: d, e: e == null ? .34 : e }), G = PACHI_SERIES[id].geo, BP = PACHI_BP, H = PACHI_H, rad = Math.PI / 180;
   const [cx, cy, Rc, te, fa] = G.rail, Rw = Rc + G.wall, xc = BP.xc, LN = G.lane, outY = G.outY, PR = G.pin;
   /* the outer wall: from the lower left (where a shot enters) over the dome and the right side, down the lane to the floor */
   const dome = a => [cx + Rw * Math.cos(a * rad), cy - Rw * Math.sin(a * rad)];
@@ -23461,18 +23464,18 @@ function pachiWorld(id, seed) {
    The round handle: one turn h (0 = hardly turned .. 1 = turned all the way) is the strength of the shot and nothing else. What it does follows from the rail (pachiRail): the first part of the turn is
    the "left shot" (the ball leaves the rail on the left or in the middle and falls on the board, where START is), from PACHI_RIGHT on the ball runs the whole rail and goes down the lane on the right
    (the "right shot", for the attacker and the denchu); a turn of less than PACHI_FOUL is too weak and the ball comes back. */
-const PACHI_RIGHT = .75, PACHI_FOUL = .18, PACHI_RAILTS = .55;
+const PACHI_RIGHT = .75, PACHI_FOUL = .18, PACHI_RAILTS = .72;
 /* The ball starts at the foot of the left wall (speed v0) and climbs; on the dome the speed v at the angle th (measured from the right, the ball runs from 180 over 90, the top, to the end) is
    v2 = u - 2 g R sin(th), where u is v2 at the foot of the dome (th = 180); the ball presses on the wall while v2 >= g R sin(th), so it leaves the wall where u = 3 g R sin(th). The turn h is turned into u by a curve
    chosen so that the first part of the turn covers the leaving angle from the foot to just below the top. Returns { foul, th (where the ball leaves the rail, degrees, 0 for a right shot), x, y, vx, vy (the ball
    when it is free), pts ([x, y, t] along the rail), T (time on the rail, s), right } */
 function pachiRail(h, rnd, id) {
   const G = PACHI_SERIES[id || 'falls'].geo, [cx, cy, Rc, te, fa] = G.rail, g = PACHI_G, gR = g * Rc, rad = Math.PI / 180, th0 = fa, Hf = Rc * Math.sin((th0 - 180) * rad);        /* (Hf: how high above the foot of the rail the middle of the dome is) */
-  h = Math.max(0, Math.min(1, +h || 0)); const j = 1 + ((rnd ? rnd() : .5) - .5) * .05;
+  h = Math.max(0, Math.min(1, +h || 0)); const j = 1 + ((rnd ? rnd() : .5) - .5) * .024;
   let u, th = 0, foul = false;
   if (h < PACHI_FOUL) { foul = true; u = -2 * g * Hf * (1 - Math.max(.08, h / PACHI_FOUL)) * j; }
-  else if (h < PACHI_RIGHT) { const k = (h - PACHI_FOUL) / (PACHI_RIGHT - PACHI_FOUL), a = 176 - Math.pow(k, 2.4) * 82; u = 3 * gR * Math.sin(a * rad) * j; }
-  else u = 3 * gR * (1.04 + .30 * (h - PACHI_RIGHT) / (1 - PACHI_RIGHT)) * j;
+  else if (h < PACHI_RIGHT) { const k = (h - PACHI_FOUL) / (PACHI_RIGHT - PACHI_FOUL), a = 176 - Math.pow(k, 1.7) * 68; u = Math.min(3 * gR * Math.sin(a * rad) * j, 2.94 * gR); }
+  else u = Math.max(3 * gR * (1.04 + .30 * (h - PACHI_RIGHT) / (1 - PACHI_RIGHT)) * j, 3.03 * gR);
   const pts = [], ang = s => th0 - s / Rc / rad, v2s = s => u - 2 * gR * Math.sin(ang(s) * rad);
   const pos = s => { const a = ang(s) * rad; return [cx + Rc * Math.cos(a), cy - Rc * Math.sin(a)]; };
   let sEnd, x, y, vx = 0, vy = 0, right = false;
@@ -23517,11 +23520,11 @@ function pachiStep(Wd, dt, ev) {
       b.age += dt; continue;
     }
     if (B.drift && b.y > B.drift[0] && Wd.t - b.lh < B.drift[2] && Math.abs(b.x - B.xc) < B.drift[3]) b.vx += (b.x < B.xc ? 1 : -1) * B.drift[1] * PACHI_G * dt;   /* (below the window the rows of nails lean toward START: a ball that is touching nails is pulled that way a little, in the air it falls straight) */
-    b.vy += PACHI_G * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.age += dt; const sp = b.vx * b.vx + b.vy * b.vy; if (sp > 810000) { const k = 900 / Math.sqrt(sp); b.vx *= k; b.vy *= k; } }
+    b.vy += PACHI_G * dt; const drag = Math.exp(-.08 * dt); b.vx *= drag; b.vy *= drag; b.x += b.vx * dt; b.y += b.vy * dt; b.age += dt; const sp = b.vx * b.vx + b.vy * b.vy; if (sp > 422500) { const k = 650 / Math.sqrt(sp); b.vx *= k; b.vy *= k; } }
   const hitPin = (b, px, py, pr, e) => {                                                           /* a ball against a round nail */
     const dx = b.x - px, dy = b.y - py, rr = R + pr, d2 = dx * dx + dy * dy; if (d2 >= rr * rr || d2 === 0) return false;
     const d = Math.sqrt(d2), nx = dx / d, ny = dy / d; b.x = px + nx * rr; b.y = py + ny * rr; b.lh = Wd.t;
-    const vn = b.vx * nx + b.vy * ny; if (vn < 0) { const ee = -vn < 14 ? 0 : e; b.vx -= (1 + ee) * vn * nx; b.vy -= (1 + ee) * vn * ny; b.vx *= .995; b.vy *= .995; if (ee === 0 && !Wd.nokick) b.vx += (Wd.rnd() - .5) * PACHI_SHAKE; if (-vn > 60) { Wd.nail++; if (-vn > Wd.nailV) { Wd.nailV = -vn; Wd.nx = b.x; Wd.ny = b.y; } } }
+    const vn = b.vx * nx + b.vy * ny; if (vn < 0) { const ee = -vn < 14 ? 0 : e; b.vx -= (1 + ee) * vn * nx; b.vy -= (1 + ee) * vn * ny; const tx2 = -ny, ty2 = nx, vt2 = (b.vx * tx2 + b.vy * ty2) * .08; b.vx -= vt2 * tx2; b.vy -= vt2 * ty2; if (ee === 0 && !Wd.nokick) b.vx += (Wd.rnd() - .5) * PACHI_SHAKE; if (-vn > 60) { Wd.nail++; if (-vn > Wd.nailV) { Wd.nailV = -vn; Wd.nx = b.x; Wd.ny = b.y; } } }
     return true;
   };
   const hitSeg = (b, x1, y1, x2, y2, e, px, py, om) => {                                          /* a ball against a rail (a blade turns round (px, py) at om rad/s: its speed is taken where the ball touches it) */
@@ -23531,7 +23534,7 @@ function pachiStep(Wd, dt, ev) {
     if (d2 < 1e-10) { nx = -dy; ny = dx; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l; }
     b.x = cx + nx * rr; b.y = cy + ny * rr;
     const sx = om ? -om * (cy - py) : 0, sy = om ? om * (cx - px) : 0, rvx = b.vx - sx, rvy = b.vy - sy, vn = rvx * nx + rvy * ny;
-    if (vn < 0) { const ee = -vn < 14 ? 0 : e, tx = -ny, ty = nx, vt = rvx * tx + rvy * ty; b.vx = sx + (rvx - (1 + ee) * vn * nx) - vt * tx * .012; b.vy = sy + (rvy - (1 + ee) * vn * ny) - vt * ty * .012; if (-vn > 90) { Wd.nail++; if (-vn > Wd.nailV) { Wd.nailV = -vn; Wd.nx = b.x; Wd.ny = b.y; } } }
+    if (vn < 0) { const ee = -vn < 14 ? 0 : e, tx = -ny, ty = nx, vt = rvx * tx + rvy * ty; b.vx = sx + (rvx - (1 + ee) * vn * nx) - vt * tx * .06; b.vy = sy + (rvy - (1 + ee) * vn * ny) - vt * ty * .06; if (-vn > 90) { Wd.nail++; if (-vn > Wd.nailV) { Wd.nailV = -vn; Wd.nx = b.x; Wd.ny = b.y; } } }
     return true;
   };
   for (let i = 0; i < bs.length; i++) {
@@ -23615,6 +23618,7 @@ function pachiNew() {
 const pachiSet = s => Math.max(1, Math.min(7, s | 0)) - 1;
 /* the quick spins (the rush and the short time) and the electric support (the denchu works while no jackpot runs) */
 const pachiQuick = S => (S.mode || S.jt > 0) ? 1 : 0, pachiSup = S => !S.jp && pachiQuick(S) === 1;
+function pachiDur(ser, S, reach) { const base = ser.dur[pachiQuick(S) ? 'r' : 'n'][reach]; if (reach || pachiQuick(S)) return base; const hold = S.hold ? S.hold.length : 0; return hold >= 3 ? 3.2 : hold === 2 ? 5 : hold === 1 ? 7.5 : base; }
 /* a ball in START: 3 balls, and a spin is drawn (it runs now, or waits) */
 function pachiEntry(ser, S, set, rnd, src) {
   const i = pachiSet(set), hit = rnd() * (S.mode ? ser.tab.rhit[i] : ser.tab.hit[i]) < 1, kind = hit ? (rnd() < ser.tab.rush[i] ? 1 : 0) : 0;
@@ -23626,7 +23630,7 @@ function pachiEntry(ser, S, set, rnd, src) {
     else { let c, e; do c = 1 + Math.floor(rnd() * PACHI_DIG); while (c === a && rnd() < .85); do e = 1 + Math.floor(rnd() * PACHI_DIG); while (e === a && c === a); d = [a, c, e]; if (d[0] === d[1] && d[1] === d[2]) d[2] = (d[2] % PACHI_DIG) + 1; }
   }
   const sc = src === 'den' || src === 'd' ? 'd' : 's', sp = { hit: hit ? 1 : 0, kind, reach, d, t: 0, dur: 0, src: sc };                     /* (v3.1: the spins that wait are counted per entry: 4 from START, 4 from the electric tulip; they run in the order they came in) */
-  if (!S.spin && !S.jp) { S.spin = sp; sp.dur = ser.dur[pachiQuick(S) ? 'r' : 'n'][reach]; return { pay: PACHI_PAY.start, started: sp }; }
+  if (!S.spin && !S.jp) { S.spin = sp; sp.dur = pachiDur(ser, S, reach); return { pay: PACHI_PAY.start, started: sp }; }
   if (S.hold.filter(h => (h.src || 's') === sc).length < ser.hold) { S.hold.push(sp); return { pay: PACHI_PAY.start, held: S.hold.length }; }
   return { pay: PACHI_PAY.start, full: 1 };
 }
@@ -23639,7 +23643,7 @@ function pachiTick(ser, S, dt, ev, Wd) {
       if (sp.hit) { S.jt = 0; S.hits++; S.jp = { kind: sp.kind, r: 0, cnt: 0, t: 0, state: 'open', n: 0, pay: 0, d: sp.d }; ev.push({ k: 'hit', kind: sp.kind, d: sp.d }); S.chain++; if (S.chain === 1) S.run = 0; S.hist.unshift({ g: S.g, kind: sp.kind }); if (S.hist.length > 12) S.hist.pop(); S.g = 0; }
       else { ev.push({ k: 'miss', d: sp.d, reach: sp.reach }); if (S.mode) { S.st--; if (S.st <= 0) { S.mode = 0; S.best = Math.max(S.best, S.run); S.run = 0; S.chain = 0; ev.push({ k: 'rushEnd' }); } } else if (S.chain) { S.best = Math.max(S.best, S.run); S.run = 0; S.chain = 0; } }
       if (!sp.hit && !S.mode && S.jt > 0) { S.jt--; if (S.jt <= 0) ev.push({ k: 'jtEnd' }); }                   /* (the short time counts its spins down) */
-      if (!S.jp && S.hold.length) { const n = S.hold.shift(); n.dur = ser.dur[pachiQuick(S) ? 'r' : 'n'][n.reach]; S.spin = n; ev.push({ k: 'spin' }); }
+      if (!S.jp && S.hold.length) { const n = S.hold.shift(); n.dur = pachiDur(ser, S, n.reach); S.spin = n; ev.push({ k: 'spin' }); }
     }
   }
   const j = S.jp;
@@ -23660,7 +23664,7 @@ function pachiTick(ser, S, dt, ev, Wd) {
         const kind = j.kind; if (S.hist[0]) S.hist[0].out = j.pay | 0; S.jp = null; S.g = 0;
         if (kind) { S.mode = 1; S.st = ser.st; S.jt = 0; } else { if (S.mode) { S.mode = 0; } S.st = 0; S.jt = ser.sup.jt[j.d && j.d[0]] || 70; if (!kind) { S.best = Math.max(S.best, S.run); S.run = 0; S.chain = 0; } }
         ev.push({ k: 'jpDone', kind, mode: S.mode, st: S.st, jt: S.jt });
-        if (S.hold.length) { const n = S.hold.shift(); n.dur = ser.dur[pachiQuick(S) ? 'r' : 'n'][n.reach]; S.spin = n; ev.push({ k: 'spin' }); }
+        if (S.hold.length) { const n = S.hold.shift(); n.dur = pachiDur(ser, S, n.reach); S.spin = n; ev.push({ k: 'spin' }); }
       }
     }
   }
@@ -23820,7 +23824,7 @@ function slotDraw(ser, S, set, rnd) {
 function slotPreview(role, fresh, S, rnd) {
   const row = fresh ? [.15, .22, .33, .30] : role ? [.58, .30, .10, .02] : [.72, .22, .06, 0];
   let u = rnd(), lv = 0; for (let k = 0; k < 4; k++) { u -= row[k]; if (u < 0) { lv = k; break; } }
-  return { lv, kind: Math.floor(rnd() * 6), lamp: fresh ? (rnd() < .22 ? 1 : 2) : 0 };
+  return { lv, kind: Math.floor(rnd() * 6), lamp: fresh ? (rnd() < .45 ? 1 : 2) : 0 };
 }
 /* the three BIG sevens that a freeze lines up by itself (the only combination of the machine that shows nothing but a BIG) */
 function slotFreezePos(id) {
@@ -24259,6 +24263,12 @@ const HA_BGM = {
     bass: 'x...x.o.x...x.5.', arp: '0.1.2.1.0.1.2.1.', stab: '', pad: 1,
     mel: ['4...5.7.5...4.2.4...5.7.8.7.5...', '5...7.8.7...5.4.2...4.5.4.2.1...', '7...8.9.8...7.5.7...8.9.a.9.7...', '8...7.5.7...5.4.5...4.2.1.0..1.2'],
     dr: { k: 'x...x...x...x...', s: '', c: '....x.......x...', h: '..x...x...x...x.', o: '' }, fill: { s: '....x.......x.xx', t: '' },
+    lay: { lead: '01111111', arp: '00111111', pad: '11111111', bass: '11111111' } },
+  bgm_common: { bpm: 132, root: 146.8, sc: HM_MAJP, lo: 24, v: .038, sw: 0, inst: { bass: 'fm', lead: 'ep', arp: 'bell' },
+    prog: [[0, 'M'], [7, 'M'], [9, 'm'], [5, 'M'], [0, 'M'], [7, 'M'], [5, 'M'], [7, 'M']],
+    bass: 'x.xox.xox.xox.x5', arp: '0.1.2.3.2.1.0.1.', stab: '....x.......x...', pad: 1,
+    mel: ['5...7.8.7...5.4.5...7.8.9.8.7...', '8...7.5.7...8.9.8...7.5.4.5.7...', '9...8.7.5...7.8.9...a.9.8.7.5...', '7...5.4.5...7.8.7...5.4.2.4.5...'],
+    dr: { k: 'x...x...x...x...', s: '....x.......x...', c: '', h: 'x.x.x.x.x.x.x.x.', o: '..x...x...x...x.' }, fill: { s: '....x...x.x.xxxx', t: '' },
     lay: { lead: '01111111', arp: '00111111', pad: '11111111', bass: '11111111' } },
   bgm_pachi_rush: { bpm: 156, root: 110, sc: HM_MINP, lo: 24, v: .045, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'bell' },
     prog: [[0, 'm'], [8, 'M'], [10, 'M'], [7, 'm'], [0, 'm'], [8, 'M'], [10, 'M'], [7, 'm']],
@@ -24914,7 +24924,7 @@ function pcSaved(ctx) {
 }
 function pcSave(now) {
   if (!PC) return;
-  if (!now) { if (PC.saveT) return; PC.saveT = setTimeout(() => { PC.saveT = 0; pcSave(true); }, 250); return; }
+  if (!now) { if (PC.saveT) return; PC.saveT = setTimeout(() => { PC.saveT = 0; pcSave(true); }, 1000); return; }
   if (PC.saveT) { clearTimeout(PC.saveT); PC.saveT = 0; }
   try { LS.set('pachi.' + PC.ctx.code + '.' + PC.ctx.machine.id, JSON.stringify({ day: PC.ctx.day, S: PC.S, rate: PC.rate, h: +PC.hm.toFixed(3), hv: 2, fast: PC.fast, view: PC.view, sd: 1, fly: PC.W.balls.length, digits: PC.digits })); } catch (e) {}
   pcPend();
@@ -25204,7 +25214,7 @@ function pcDigit(i, v, rolling) {
   if (e._r !== rolling) { e._r = rolling; e.classList.toggle('rl', !!rolling); if (!rolling) pcClass(e, 'pop', 260); }
 }
 function pcShow(dd) { PC.digits = dd.slice(); dd.forEach((v, i) => pcDigit(i, v, false)); }
-const pcBgmFor = () => (PC.S.jp || PC.S.mode) ? 'bgm_pachi_rush' : 'bgm_pachi';
+const pcBgmFor = () => (PC.S.jp || PC.S.mode) ? 'bgm_pachi_rush' : 'bgm_common';
 const pcZ = n => zakaFmt(n * PC.rate);
 
 /* ---------- the loop ---------- */
@@ -25520,7 +25530,7 @@ function pcHome() { if (PC && pcFit()) hallHome(PC.root); }
 /* ---------- leaving: the balls that are on the board land (and are paid), then the sitting is reported ---------- */
 function pcFinishNow() {
   const W = PC.W, S = PC.S, ev = []; let st = 0;
-  W.nail = 0; while (W.balls.length && st < 240 * 90) { pachiStep(W, PACHI_DT, ev); st++; }
+  W.nail = 0; while (W.balls.length && st < 240 * 20) { pachiStep(W, PACHI_DT, ev); st++; }
   ev.forEach(e => { if (e.k !== 'in' || e.p === 'out') return; const pay = pachiPay(PC.ser, S, e.p); S.paid += pay; S.net += pay; if (pay) pcTrayPay(pay); if (e.p === 'start') pachiEntry(PC.ser, S, PC.ctx.setting, PCX.rnd, e.p); });
   W.balls.length = 0; PC.sit.s = Math.max(PC.sit.s, S.run, S.best);
 }
@@ -25547,7 +25557,7 @@ ACTIONS.pcpay = () => openModal('pcpay', () => ({ title: t('pc.pt.title'), icon:
 function pcCaseCss(id) {
   const B = pachiBoard(id), P = pcInset(B.poly, PC_INS), xs = P.map(q => q[0]), ys = P.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), bw = x1 - x0, bh = y1 - y0;
   const poly = P.slice(0, -1).map(q => ((q[0] - x0) / bw * 100).toFixed(2) + '% ' + ((q[1] - y0) / bh * 100).toFixed(2) + '%').join(','), pc = (v, tt) => (v / tt * 100).toFixed(3) + '%';
-  return { lcd: `left:${pc(x0, PACHI_W)};top:${pc(y0, PACHI_H)};width:${pc(bw, PACHI_W)};height:${pc(bh, PACHI_H)};clip-path:polygon(${poly});--bsh:0px` };
+  return { lcd: `left:${pc(x0, PACHI_W)};top:${pc(y0, PACHI_H)};width:${pc(bw, PACHI_W)};height:${pc(bh, PACHI_H)};clip-path:polygon(${poly});--bsh:calc(var(--bu,1px)*18)` };
 }
 function pcBuild(el, ctx) {
   const name = t(ctx.series.name), cs = pcCaseCss(ctx.series.id), em = [...name].reduce((a, ch) => a + (ch.charCodeAt(0) > 0x2e80 ? 1 : .58), 0), fs = Math.min(22, 168 / Math.max(1, em));
@@ -25637,7 +25647,7 @@ function pcUnmount() {
 }
 /* the buttons */
 ACTIONS.pcauto = () => { if (!PC) return; PC.auto = !PC.auto; if (PC.auto) { PC.cool = Math.min(PC.cool, 0); pcKick(); } pcKnob(); pcUi(); };
-const PC_PRE = { l: .36, r: .92 };                                                                    /* the two presets: the left shot (the usual one) and the right shot (the gold part of the scale) */
+const PC_PRE = { l: .52, r: .92 };                                                                    /* the two presets: the left shot (the usual one) and the right shot (the gold part of the scale) */
 ACTIONS.pcpre = el => { if (!PC || (PC.S.jp && PC.S.jp.state === 'round')) return; pcTurn(PC_PRE[el.dataset.v] != null ? PC_PRE[el.dataset.v] : PC_PRE.l); };
 ACTIONS.pcfast = () => { if (!PC) return; PC.fast = PC.fast ? 0 : 1; pcUi(); pcSave(); PC.ctx.sfx('tick'); };
 ACTIONS.pcview = () => { if (!PC) return; PC.view = PC.view === 'fit' ? 'tall' : 'fit'; pcSize(); pcHome(); pcUi(); pcSave(); const b = PC.root.querySelector('.pcm-view'); if (b) b.setAttribute('aria-pressed', String(PC.view === 'fit')); };
@@ -25649,7 +25659,7 @@ HALL_ENGINE.pachi = { mount: pcMount, unmount: pcUnmount, leave: pcLeave };
    - the events of a game (an orb, the omen, the challenge, the rush, an addition, the pull-back) are shown one after the other (a queue; the lever is locked while it plays);
    - the end of the challenge plays the REACH of the pachinko machine "Pure-Love Fox Wedding" (the same plan, names, manga pages and cut-ins: pcdPlan / PC_ACTS / mg_* pictures), as a short scene that ends in the answer.
    Everything here only DRESSES what foxAdvance decided: nothing in this file decides a result. */
-const FOX_BGM = ['bgm_normal', 'bgm_normal', 'bgm_reg', 'bgm_big', 'bgm_rush'];
+const FOX_BGM = ['bgm_common', 'bgm_common', 'bgm_reg', 'bgm_big', 'bgm_rush'];
 const FOX_K = ['', 'sign', 'cz', 'at', 'pull'];
 const FOX_ZEN_COL = [['#b7ffd9', '#3ddc97', '#fff'], ['#ffb3bd', '#ff3b57', '#fff'], ['#ffe9a0', '#ffb300', '#fff'], ['#ff5a5a', '#ffd54a', '#7dff6a', '#6ad8ff', '#d98cff']];   /* the fire of the omen effects, by how strong they look */
 /* how strong the omen effects look: the colour of the hidden orb, sometimes held back one step; a false alarm looks weak (it can never be told for sure) */
@@ -25751,15 +25761,16 @@ function foxAfter(res) {
   if (m & 32) { said = t('sl.win.ace', { n: pay }); ico = 'cards'; snd = 'sl_ace'; } else if (m & 8) { said = t('sl.win.melon', { n: pay }); ico = 'star'; snd = 'sl_melon'; } else if (m & 16) { said = t('sl.win.cherry', { n: pay }); ico = 'spark'; snd = 'sl_cherry'; }
   else if (m & 4) { said = t('sl.win.bell', { n: pay }); ico = 'bell'; snd = 'sl_bell'; } else if (m & 2) { said = t('sl.win.rep'); ico = 'refresh'; snd = 'sl_rep'; }
   const inRush = res.ph === 3;
-  if (said && !ev.length) { slSay(said, inRush ? t('fox.at.s', { n: F.ag, g: Math.max(0, F.gain) }) : '', { sz: pay >= 10 ? 'l' : 'm', ico }); }
+  if (said) { slSay(said, inRush ? t('fox.at.s', { n: F.ag, g: Math.max(0, F.gain) }) : '', { sz: pay >= 10 ? 'l' : 'm', ico }); }
   if (said) { hallSnd(snd); if (pay) { hallSndAt('sl_pay', 160, { n: Math.min(10, 3 + (pay >> 1)) }); slSpawn('coin', Math.min(24, 4 + pay), {}); buzz(pay >= 10 ? [15, 20, 25] : 15); } }
+  if (said && ev.length) total = 700;
   if (!ev.length) { foxHud(); slT(() => { if (SL && !SL.G) foxIdle(); }, said ? 1000 : 250); return; }
   slBusy(0);
   /* the events, one after the other (the state is already the new one: the HUD is brought up to date at the end, except the orbs) */
   const o = SL.fo; o.busy = 1;
   ev.forEach(e => {
     switch (e.k) {
-      case 'stock': add(1300, () => { const el = o.stk[e.n - 1]; if (el) { el.dataset.c = String(e.c); slClass(el, 'fxpop', 800); } hallSnd(e.c >= 2 ? 'sl_hint2' : 'sl_hint1'); slSay(t('fox.ev.stock'), t('fox.ev.stock.s', { n: e.n }), { sz: 'm', ico: 'spark' }); buzz(12); }); break;
+      case 'stock': add(1300, () => { const el = o.stk[e.n - 1]; if (el) { el.dataset.c = String(e.c); slClass(el, 'fxpop', 800); } hallSnd(e.c >= 2 ? 'sl_hint2' : 'sl_hint1'); slSay(t('fox.ev.stock'), t('fox.ev.stock.s', { n: e.n }), { sz: e.c >= 2 ? 'xl' : 'l', ico: 'spark' }); buzz(12); }); break;
       case 'zen': add(e.start ? 1500 : 850, () => foxZen(e)); break;
       case 'zenlose': add(1200, () => { foxZenOff(); SL.lcd.dataset.k = ''; hallSnd('sl_hint1'); slSay(t('fox.zen.lose'), '', { sz: 'm', ico: '' }); }); break;
       case 'use': add(1400, () => {
@@ -26055,7 +26066,7 @@ function slTopPay() {
      (at most 4 symbols further), the reel slides on to there and settles with a small bounce.
    - Every effect is bounded: the particles run only while there are some (one canvas, at most 140), the shake / flash are single CSS animations, nothing animates while the machine waits.
    - The state of the machine (its bonus that is waiting, the rush, the counters) and a game in progress are kept per machine and per business day on this device (so a reload does not eat a bet). */
-const SL_SPEED = 22, SL_ACE = ['S14', 'H14', 'C14', 'D14'], SL_IMG = {};
+const SL_SPEED = 28, SL_ACE = ['S14', 'H14', 'C14', 'D14'], SL_IMG = {};
 const SL_HINT = ['star', 'flame', 'bolt', 'crown', 'spark', 'gem'];                                  /* the six kinds of preview (the icons of the stage) */
 const SLX = { rnd: () => Math.random() };                                                            /* (the tests hand it seeded random numbers) */
 let SL = null;                                                                                       /* the machine that is open (null when none) */
@@ -26230,12 +26241,12 @@ function slFrame(ts) {
   const dt = Math.min(.05, (ts - SL.last) / 1000); SL.last = ts; let live = 0;
   SL.reels.forEach((r, i) => {
     if (r.st === 'spin' || r.st === 'slide') {
-      const k = Math.min(1, (ts - r.t0) / 180);                                                 /* a short run-up */
-      r.pos += SL_SPEED * (.25 + .75 * k) * dt; live++;
+      const k = Math.min(1, (ts - r.t0) / 100);                                                 /* a short run-up */
+      r.pos += SL_SPEED * (.45 + .55 * k) * dt; live++;
       if (r.st === 'slide' && r.pos >= r.tgt) { r.st = 'bounce'; r.tb = ts; r.pos = r.tgt; hallSnd('sl_stop', { pan: (i - 1) * .5 }); buzz(12); slSettleCheck(); }
     } else if (r.st === 'bounce') {
       const s = (ts - r.tb) / 1000; r.pos = r.tgt + .16 * Math.exp(-s / .05) * Math.sin(6.2832 * s / .12); live++;
-      if (s > .26) { r.pos = r.tgt; r.st = 'idle'; r.cv.classList.remove('spin'); }
+      if (s > .18) { r.pos = r.tgt; r.st = 'idle'; r.cv.classList.remove('spin'); }
     }
     slPlace(r);
   });
@@ -26252,7 +26263,7 @@ function slLever() {
   if (need && SL.bet < need) { if (SL.med >= need - SL.bet) { SL.med -= need - SL.bet; SL.bet = need; } else { SL.auto = false; slUi(); sandNeed(); return; } }
   SL.bet = 0; slMedSync();
   const G = SL.fo ? foxBegin('fox', SL.S, SL.ctx.setting, SLX.rnd) : slotBegin('rush', SL.S, SL.ctx.setting, SLX.rnd);
-  SL.G = G; SL.stopAt = performance.now() + 380; SL.pay = 0; SL.win = 0;
+  SL.G = G; SL.stopAt = performance.now() + 300; SL.pay = 0; SL.win = 0;
   SL.lcd.dataset.sub = ''; SL.lines.querySelectorAll('.on').forEach(e => e.classList.remove('on'));
   SL.reels.forEach(r => { r.st = 'spin'; r.t0 = performance.now(); r.cv.classList.add('spin'); });
   hallSnd('sl_lever'); hallSndAt('sl_spin', 120); buzz(18); slKick();
@@ -26342,7 +26353,7 @@ function slPop(kind) {
   hallPop(kind, SL && SL.lcd, { ch, lg });
   if (SL && SL.lcd && !fxReduced()) slClass(SL.lcd, 'shine', 1300);                          /* a bright band runs once across the screen (CSS only) */
 }
-function slBgmFor() { const S = SL.S; if (SL.fo) return FOX_BGM[S.fox.ph]; return S.mode === 1 ? 'bgm_big' : S.mode === 2 ? 'bgm_reg' : S.rush > 0 ? 'bgm_rush' : 'bgm_normal'; }
+function slBgmFor() { const S = SL.S; if (SL.fo) return FOX_BGM[S.fox.ph]; return S.mode === 1 ? 'bgm_big' : S.mode === 2 ? 'bgm_reg' : S.rush > 0 ? 'bgm_rush' : 'bgm_common'; }
 function slBonusStart(res) {
   const big = res.start === 6, S = SL.S;
   slBusy(2300); slPop(big ? 'big' : 'reg'); slClass(SL.root.querySelector('.slm-sign'), 'chase', 2600); SL.lcd.dataset.k = big ? 'big' : 'reg'; SL.root.dataset.mode = big ? 'big' : 'reg';
@@ -26382,7 +26393,7 @@ function slUi() {
   slLed(); slLamps(); sandRefresh();
 }
 /* the red displays: Zaka in hand, the bet of a game, what the last game paid (in medals) */
-function slBonusLeft() { const S = SL.S; if (!S || !S.mode) return 0; const c = SLOT_SERIES.rush.bonus[S.mode === 1 ? 'big' : 'reg']; return Math.max(0, (c && c.cap || 0) - (S.bg | 0)); }
+function slBonusLeft() { const S = SL.S; if (!S) return 0; return S.mode ? Math.max(0, S.gain | 0) : (S.bgn | 0); }
 function slLed() { if (!SL) return; const q = k => SL.root.querySelector('.led[data-k="' + k + '"]'); hallLedSet(q('cr'), SL.med); hallLedSet(q('bet'), SL.fo ? (SL.bet || slBet()) : slBonusLeft()); hallLedSet(q('win'), SL.win | 0); }
 /* the lever: swipe it down (the knob follows the finger; at 80% of the way the game starts, and the knob springs back when the finger leaves). A quick flick of 44px or more also pulls it.
    A tap, a click, or Space / Enter pulls it too (the knob drops by itself), so it can be used without swiping. --lv (0..1) is how far it is pulled; the picture is made in CSS. */
@@ -26424,7 +26435,7 @@ function slAutoStops() {
     if (!SL.auto || !SL.G || SL.G.pos[r] !== slN) return;
     if (performance.now() < SL.stopAt) { slT(() => slAutoOne(r), SL.stopAt - performance.now() + 40); return; }
     slAutoOne(r);
-  }, 700 + i * 520));
+  }, 450 + i * 400));
 }
 function slAutoOne(r) {
   if (!SL || !SL.auto || !SL.G || SL.G.pos[r] !== slN || SL.reels[r].hold) { if (SL && SL.auto && SL.G && SL.reels[r].hold) slT(() => slAutoOne(r), 300); return; }
