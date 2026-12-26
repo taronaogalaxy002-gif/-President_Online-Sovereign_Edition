@@ -20707,8 +20707,8 @@ function sfxUi(a) {
   if (!a || SFX_QUIET.has(a)) return;
   sfx('click');
 }
-ACTIONS.sfxtoggle = () => { PREF.sfx = !PREF.sfx; LS.set('sfx', PREF.sfx ? '1' : '0'); if (typeof hallBgmSwitch === 'function' && typeof HA !== 'undefined' && HA.name) hallBgmSwitch(PREF.sfx && LS.get('hall.bgm', '1') !== '0'); if (PREF.sfx) { sfxEnv(); setTimeout(() => sfx('ding'), 30); } renderHeader(); if (Modal.id === 'look') renderModal(); };
-ACTIONS.sfxon = el => { PREF.sfx = el.dataset.v === '1'; LS.set('sfx', PREF.sfx ? '1' : '0'); if (PREF.sfx) { sfxEnv(); setTimeout(() => sfx('ding'), 30); } renderHeader(); renderModal(); };
+ACTIONS.sfxtoggle = () => { PREF.sfx = !PREF.sfx; LS.set('sfx', PREF.sfx ? '1' : '0'); if (typeof HA !== 'undefined' && HA.name) { if (!PREF.sfx) { const n = HA.name; haStop(); HA.name = n; } else if (HA.on) { const n = HA.name; HA.name = ''; hallBgm(n); } } if (PREF.sfx) { sfxEnv(); setTimeout(() => sfx('ding'), 30); } renderHeader(); if (Modal.id === 'look') renderModal(); };
+ACTIONS.sfxon = el => { PREF.sfx = el.dataset.v === '1'; LS.set('sfx', PREF.sfx ? '1' : '0'); if (typeof HA !== 'undefined' && HA.name) { if (!PREF.sfx) { const n = HA.name; haStop(); HA.name = n; } else if (HA.on) { const n = HA.name; HA.name = ''; hallBgm(n); } } if (PREF.sfx) { sfxEnv(); setTimeout(() => sfx('ding'), 30); } renderHeader(); renderModal(); };
 ACTIONS.sfxtest = () => { sfxEnv(); ['eight', 'card'].forEach((n, i) => setTimeout(() => sfx(n), i * 650)); };
 INPUTS.sfxv = (el, e) => {
   PREF.sfxv = Math.max(0, Math.min(100, parseInt(el.value, 10) || 0)); LS.set('sfxv', String(PREF.sfxv));
@@ -21576,7 +21576,7 @@ function modeGamesHtml(z) {
 }
 function modeSelHtml() {
   const z = zk();
-  return `<div class="home modesel"><section class="hero"><p class="verrow"><span class="ver" aria-label="${esc(t('home.version'))}">v${esc(APP_VERSION)}</span><button class="updb" data-act="updates">${icon('list')}${esc(t('upd.btn'))}</button><button class="updb" data-act="plogbtn">${icon('lock')}${esc(t('plog.btn'))}</button></p>
+  return `<div class="home modesel"><section class="hero"><p class="verrow"><span class="ver" aria-label="${esc(t('home.version'))}">v${esc(APP_VERSION)} 最終版</span><button class="updb" data-act="updates">${icon('list')}${esc(t('upd.btn'))}</button><button class="updb" data-act="plogbtn">${icon('lock')}${esc(t('plog.btn'))}</button></p>
     <h1><span>${esc(t('ms.kicker'))}</span>${esc(t('ms.title'))}</h1><p>${esc(t('ms.lead'))}</p></section>
     <section class="panel msp" aria-label="${esc(t('ms.title'))}">
       <button class="ms-card ms-n" data-act="modeNormal"><span class="ms-b">${icon('users')}${esc(t('ms.n.b'))}</span><b>${esc(t('ms.n.t'))}</b><small>${esc(t('ms.n.d'))}</small>${modeGamesHtml(false)}</button>
@@ -21598,7 +21598,7 @@ function renderHome() {
     .map(([s, r, rot, dy]) => cardHtml({ id: 'h' + s + r, s, r }, { style: `--rot:${rot}deg;--dy:${dy}px` })).join('');
   $('#screen').innerHTML = promoHtml() + `<div class="home">
     <section class="hero">
-      <p class="verrow"><span class="ver" aria-label="${esc(t('home.version'))}">v${esc(APP_VERSION)}</span><button class="updb" data-act="updates">${icon('list')}${esc(t('upd.btn'))}</button><button class="updb" data-act="plogbtn">${icon('lock')}${esc(t('plog.btn'))}</button></p>
+      <p class="verrow"><span class="ver" aria-label="${esc(t('home.version'))}">v${esc(APP_VERSION)} 最終版</span><button class="updb" data-act="updates">${icon('list')}${esc(t('upd.btn'))}</button><button class="updb" data-act="plogbtn">${icon('lock')}${esc(t('plog.btn'))}</button></p>
       <h1><span>${esc(t(pre + 'kicker'))}</span>${esc(t(pre + 'title'))}</h1>
       <p>${esc(t(pre + 'lead'))}</p>
       <div class="spread" aria-hidden="true">${fan}</div>
@@ -23380,12 +23380,12 @@ const PACHI_SERIES = {
       rail: [150, 152, 141, 20, 215],                                                               /* the dome: its middle, the radius of the path of a ball (the lane between the outer wall and the inner rail), where the guide rail ends on the right (degrees above the horizontal), and where a shot enters it (degrees: 215 = the lower left) */
       wall: 4.5,                                                                                     /* the outer wall is this much outside the path of the ball */
       lane: 265, outY: 294,                                                                          /* the right lane: x of its inner wall; the y where a ball that has not been caught is out */
-      warp: [36.3, 131.4, 4.6], warpGap: 16.5, warpP: .55, warpOut: [14, 50, .8, 62],                                                            /* the warp (the mouth in the left side of the screen): x, y, radius; the part of the balls that pass it and are let in (a ball must fall into it) */
-      pin: 1.1, laneNail: [15, .72, .30], bar: 0, drift: [232, .2, .15, 55],                                                                   /* the rows of the lower part lean toward START: from this height down, a ball that touches nails for this long (s) is pulled that way (x gravity) */
+      warp: [36.3, 131.4, 4.6], warpGap: 16.5, warpP: .45, warpOut: [14, 50, .8, 62],                                                            /* the warp (the mouth in the left side of the screen): x, y, radius; the part of the balls that pass it and are let in (a ball must fall into it) */
+      pin: 1.1, laneNail: [15, .72, .30], bar: 0, drift: [232, .16, .15, 55],                                                                   /* the rows of the lower part lean toward START: from this height down, a ball that touches nails for this long (s) is pulled that way (x gravity) */
       drop: [[34.6, 114.8], [40.9, 106.4], [38.6, 108.6], [43.5, 103]],                              /* nails of the blueprint that are left out (x, y of the nail in the blueprint): the four that stood over the gate of the warp and swept the balls away from it */
       wind: [[48.6, 211.3, 10, 3, 2.0, 0]],                                                        /* the windmill beside the lower edge of the screen: x, y, the length of a blade, blades, turns (rad/s), where it starts */
       sideGap: 9.2,                                                                               /* the distance of the two nails over the mouth of each pocket of the sides (the blueprint has 7.6, which no ball can pass) */
-      heso: { gap: 12.6, y: 256.3, h: 12 },                                                        /* START: the distance of the two nails that make its mouth (the life nails), their y, the depth of the pocket */
+      heso: { gap: 11.2, y: 256.3, h: 12 },                                                        /* START: the distance of the two nails that make its mouth (the life nails), their y, the depth of the pocket */
       stage: [20, 226, 5],                                                                           /* the stage under the screen: half width, y, drop of its hump (the balls that are warped here roll off to one side or the other) */
       att: [148, 14, 16], den: [238, 14]                                                            /* the bays in the inner wall of the lane: the y of the attacker (and its height, its depth), of the electric tulip (and its height) */
     },
@@ -24040,7 +24040,7 @@ function hmEnv() {
   const c = S0.ctx, mk = () => c.createGain(), bus = mk(), lim = c.createDynamicsCompressor(), dry = mk(), bgmIn = mk(), duck = mk(), ball = mk(), ballHp = c.createBiquadFilter(), ballDuck = mk();
   ball.gain.value = .85; ballHp.type = 'highpass'; ballHp.frequency.value = 320; ball.connect(ballHp); ballHp.connect(ballDuck); ballDuck.connect(bus);      /* (the balls and the medals: a bus of their own, thinned at the bottom and stepped back while a big sound plays) */
   lim.threshold.value = -8; lim.knee.value = 10; lim.ratio.value = 12; lim.attack.value = .002; lim.release.value = .14;
-  dry.connect(bus); bgmIn.gain.value = .55; bgmIn.connect(duck); duck.connect(bus); bus.gain.value = .9; bus.connect(lim); lim.connect(S0.out);
+  dry.connect(bus); bgmIn.gain.value = .85; bgmIn.connect(duck); duck.connect(bus); bus.gain.value = .9; bus.connect(lim); lim.connect(S0.out);
   let conv = null;
   try { conv = c.createConvolver(); conv.buffer = hmImpulse(c); const rv = mk(); rv.gain.value = .5; conv.connect(rv); rv.connect(bus); const bs = mk(); bs.gain.value = .16; bgmIn.connect(bs); bs.connect(conv); } catch (e) { conv = null; }
   HM.ctx = c; HM.E = { ctx: c, noise: S0.noise, bus, dry, bgmIn, duck, ball, ballDuck, conv };
@@ -24234,43 +24234,43 @@ function hallHome(el) { try { const dy = el.getBoundingClientRect().top - hallBa
    bgm_big (the bonus), bgm_rush (the run of the bonus), bgm_pachi / bgm_pachi_rush (the pachinko). */
 const HM_MINP = [0, 3, 5, 7, 10], HM_MAJP = [0, 2, 4, 7, 9];
 const HA_BGM = {
-  bgm_normal: { bpm: 98, root: 110, sc: HM_MINP, lo: 24, v: .05, sw: .1, inst: { bass: 'fm', lead: 'ep', arp: 'bell' },
+  bgm_normal: { bpm: 98, root: 110, sc: HM_MINP, lo: 24, v: .055, sw: .1, inst: { bass: 'fm', lead: 'ep', arp: 'bell' },
     prog: [[0, 'm'], [8, 'M'], [3, 'M'], [10, 'M'], [0, 'm'], [8, 'M'], [10, 'M'], [7, 'm']],
     bass: 'x...x.o.x...x.5.', arp: '0.1.2.1.0.1.2.4.', stab: '', pad: 1,
     mel: ['3...2.1.2...1.0.1...2.3.4...3.2.', '3...4.3.1...3.4.4...2.1.2...4.2.', '5...4.3.4...5.6.5...4.3.1...2.3.', '6...5.4.3...4.2.4...3.2.0...1.0.'],
     dr: { k: 'x.....x...x.....', s: '....x.......x...', c: '', h: 'x.x.x.x.x.x.x.x.', o: '' }, fill: { s: '....x.......x.xx', t: '' },
     lay: { lead: '01111111', arp: '00110011', pad: '11111111', bass: '11111111' } },
-  bgm_reg: { bpm: 126, root: 98, sc: HM_MINP, lo: 24, v: .05, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'sq' },
+  bgm_reg: { bpm: 126, root: 98, sc: HM_MINP, lo: 24, v: .068, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'sq' },
     prog: [[0, 'm'], [8, 'M'], [3, 'M'], [10, 'M'], [0, 'm'], [8, 'M'], [10, 'M'], [10, 'M']],
     bass: 'x.xox.xox.xox.x5', arp: '0120120201201210', stab: '....x.......x...', pad: 1,
     mel: ['4...3.1.3...1.0.4...3.1.0.3.4...', '5.5.4.3.4...3.1.5.5.4.3.1.3.1...', '6...5.4.5...4.3.6...5.4.3.4..5.6', '7.7.6.5.6.5.4.3.4.3.1.0.1.3.4.5.'],
     dr: { k: 'x...x...x...x...', s: '....x.......x...', c: '', h: '..x...x...x...x.', o: '......x.......x.' }, fill: { s: '....x...x.x.xxxx', t: '' },
     lay: { lead: '01111111', arp: '11111111', pad: '11111111', bass: '11111111' } },
-  bgm_big: { bpm: 148, root: 131, sc: HM_MAJP, lo: 24, v: .05, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'bell' },
+  bgm_big: { bpm: 148, root: 131, sc: HM_MAJP, lo: 24, v: .075, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'bell' },
     prog: [[0, 'M'], [7, 'M'], [9, 'm'], [5, 'M'], [0, 'M'], [7, 'M'], [5, 'M'], [7, 'M']],
     bass: 'x.ox.ox.x.ox.ox.', arp: '0.1.2.3.2.1.0.1.', stab: 'x..x..x.x..x..x.', pad: 1,
     mel: ['5.5.7.6.5.5.4.2.4.4.6.5.4.4.3.1.', '5.7.8.7.5.4.5.7.7.5.7.5.4.3.4.5.', '8.8.7.5.7.5.4.5.8.8.7.5.7.9.8.7.', '5.5.7.6.5.5.4.2.4.4.6.5.8.8.7.5.'],
     dr: { k: 'x...x...x...x...', s: '', c: '....x.......x...', h: 'x.x.x.x.x.x.x.x.', o: '..x...x...x...x.' }, fill: { s: '....x...x.x.xxxx', t: '' },
     lay: { lead: '11111111', arp: '10101111', pad: '11111111', bass: '11111111' } },
-  bgm_rush: { bpm: 164, root: 82.4, sc: HM_MINP, lo: 36, v: .045, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'sq' },
+  bgm_rush: { bpm: 164, root: 82.4, sc: HM_MINP, lo: 36, v: .07, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'sq' },
     prog: [[0, 'm'], [8, 'M'], [3, 'M'], [10, 'M'], [0, 'm'], [8, 'M'], [10, 'M'], [10, 'M']],
     bass: 'x.xxx.oxx.xxx.o5', arp: '0.1.2.1.0.1.2.4.', stab: 'x...x...x...x...', pad: 1,
     mel: ['3.3.4.3.1.3.4.5.4.3.1.0.1.3.4.3.', '5.5.6.5.3.5.6.7.6.5.3.2.3.5.6.5.', '7.7.8.7.5.7.8.9.8.7.5.4.5.7.8.7.', '5.6.7.8.7.6.5.3.4.5.6.5.3.2.1.0.'],
     dr: { k: 'x..xx..xx..xx.x.', s: '....x.......x...', c: '', h: 'x.x.x.x.x.x.x.xx', o: '..x...x...x...x.' }, fill: { s: '....x...x.x.xxxx', t: '' },
     lay: { lead: '11111111', arp: '11111111', pad: '11111111', bass: '11111111' } },
-  bgm_pachi: { bpm: 118, root: 130.8, sc: HM_MAJP, lo: 24, v: .05, sw: .06, inst: { bass: 'fm', lead: 'ep', arp: 'bell' },
+  bgm_pachi: { bpm: 118, root: 130.8, sc: HM_MAJP, lo: 24, v: .06, sw: .06, inst: { bass: 'fm', lead: 'ep', arp: 'bell' },
     prog: [[0, 'M'], [9, 'm'], [5, 'M'], [7, 'M'], [0, 'M'], [9, 'm'], [5, 'M'], [7, 'M']],
     bass: 'x...x.o.x...x.5.', arp: '0.1.2.1.0.1.2.1.', stab: '', pad: 1,
     mel: ['4...5.7.5...4.2.4...5.7.8.7.5...', '5...7.8.7...5.4.2...4.5.4.2.1...', '7...8.9.8...7.5.7...8.9.a.9.7...', '8...7.5.7...5.4.5...4.2.1.0..1.2'],
     dr: { k: 'x...x...x...x...', s: '', c: '....x.......x...', h: '..x...x...x...x.', o: '' }, fill: { s: '....x.......x.xx', t: '' },
     lay: { lead: '01111111', arp: '00111111', pad: '11111111', bass: '11111111' } },
-  bgm_common: { bpm: 132, root: 146.8, sc: HM_MAJP, lo: 24, v: .038, sw: 0, inst: { bass: 'fm', lead: 'ep', arp: 'bell' },
+  bgm_common: { bpm: 132, root: 146.8, sc: HM_MAJP, lo: 24, v: .062, sw: 0, inst: { bass: 'fm', lead: 'ep', arp: 'bell' },
     prog: [[0, 'M'], [7, 'M'], [9, 'm'], [5, 'M'], [0, 'M'], [7, 'M'], [5, 'M'], [7, 'M']],
     bass: 'x.xox.xox.xox.x5', arp: '0.1.2.3.2.1.0.1.', stab: '....x.......x...', pad: 1,
     mel: ['5...7.8.7...5.4.5...7.8.9.8.7...', '8...7.5.7...8.9.8...7.5.4.5.7...', '9...8.7.5...7.8.9...a.9.8.7.5...', '7...5.4.5...7.8.7...5.4.2.4.5...'],
     dr: { k: 'x...x...x...x...', s: '....x.......x...', c: '', h: 'x.x.x.x.x.x.x.x.', o: '..x...x...x...x.' }, fill: { s: '....x...x.x.xxxx', t: '' },
     lay: { lead: '01111111', arp: '00111111', pad: '11111111', bass: '11111111' } },
-  bgm_pachi_rush: { bpm: 156, root: 110, sc: HM_MINP, lo: 24, v: .045, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'bell' },
+  bgm_pachi_rush: { bpm: 156, root: 110, sc: HM_MINP, lo: 24, v: .072, sw: 0, inst: { bass: 'saw', lead: 'saw', arp: 'bell' },
     prog: [[0, 'm'], [8, 'M'], [10, 'M'], [7, 'm'], [0, 'm'], [8, 'M'], [10, 'M'], [7, 'm']],
     bass: 'x.ox.ox.x.ox.oxx', arp: '0.1.2.3.2.1.0.1.', stab: 'x..x..x.x..x..x.', pad: 1,
     mel: ['5.5.6.5.3.5.6.7.6.5.3.2.3.5.3.2.', '5.7.8.7.5.7.8.9.8.7.5.4.5.7.5.4.', '9.9.8.7.5.7.8.7.9.9.8.7.5.4.5.7.', '8.7.5.7.8.9.a.9.8.7.5.4.3.2.1.0.'],
@@ -24320,7 +24320,8 @@ function hallBgm(name) {
   haStop(); HA.name = name;
   if (!name || !HA.on || !PREF.sfx || PREF.sfxv <= 0) return;
   const E = hmEnv(); if (!E) return;
-  const c = E.ctx, bg = c.createGain(); bg.gain.value = 1; bg.connect(E.bgmIn); HA.bg = bg;
+  const c = E.ctx; if (c.state !== 'running') { try { c.resume(); } catch (e) {} }
+  const bg = c.createGain(); bg.gain.value = 1; bg.connect(E.bgmIn); HA.bg = bg;
   if (hallAudioHas(name)) {
     haBuf(name, E).then(b => { if (!b || HA.name !== name || HA.bg !== bg || c.state !== 'running') return; const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.connect(bg); s.start(); HA.bgm = s; });
     return;
@@ -25214,7 +25215,7 @@ function pcDigit(i, v, rolling) {
   if (e._r !== rolling) { e._r = rolling; e.classList.toggle('rl', !!rolling); if (!rolling) pcClass(e, 'pop', 260); }
 }
 function pcShow(dd) { PC.digits = dd.slice(); dd.forEach((v, i) => pcDigit(i, v, false)); }
-const pcBgmFor = () => (PC.S.jp || PC.S.mode) ? 'bgm_pachi_rush' : 'bgm_common';
+const pcBgmFor = () => (PC.S.jp || PC.S.mode) ? 'bgm_pachi_rush' : PC.S.jt > 0 ? 'bgm_pachi' : 'bgm_common';
 const pcZ = n => zakaFmt(n * PC.rate);
 
 /* ---------- the loop ---------- */
@@ -25647,7 +25648,7 @@ function pcUnmount() {
 }
 /* the buttons */
 ACTIONS.pcauto = () => { if (!PC) return; PC.auto = !PC.auto; if (PC.auto) { PC.cool = Math.min(PC.cool, 0); pcKick(); } pcKnob(); pcUi(); };
-const PC_PRE = { l: .52, r: .92 };                                                                    /* the two presets: the left shot (the usual one) and the right shot (the gold part of the scale) */
+const PC_PRE = { l: .48, r: .92 };                                                                    /* the two presets: the left shot (the usual one) and the right shot (the gold part of the scale) */
 ACTIONS.pcpre = el => { if (!PC || (PC.S.jp && PC.S.jp.state === 'round')) return; pcTurn(PC_PRE[el.dataset.v] != null ? PC_PRE[el.dataset.v] : PC_PRE.l); };
 ACTIONS.pcfast = () => { if (!PC) return; PC.fast = PC.fast ? 0 : 1; pcUi(); pcSave(); PC.ctx.sfx('tick'); };
 ACTIONS.pcview = () => { if (!PC) return; PC.view = PC.view === 'fit' ? 'tall' : 'fit'; pcSize(); pcHome(); pcUi(); pcSave(); const b = PC.root.querySelector('.pcm-view'); if (b) b.setAttribute('aria-pressed', String(PC.view === 'fit')); };
@@ -26370,7 +26371,7 @@ function slBonusEnd(res) {
   slSpawn('coin', 22);
   slT(() => {
     if (res.rush) { slPop('rush'); hallSnd('sl_rush'); hallBgm('bgm_rush'); SL.lcd.dataset.k = 'rush'; slFlash('r'); slShake(600); slSay(t('sl.rush'), t('sl.rush.n', { n: res.rush }), { sz: 'xl', ico: 'flame' }); slSpawn('burst', 28, { y: 70, cols: ['#ff7a2a', '#ffd54a', '#fff'] }); slT(() => slIdleLcd(), 1700); }
-    else { SL.lcd.dataset.k = ''; hallBgm('bgm_normal'); slIdleLcd(); }
+    else { SL.lcd.dataset.k = ''; hallBgm('bgm_common'); slIdleLcd(); }
   }, 1800);
 }
 function slCounters() {
